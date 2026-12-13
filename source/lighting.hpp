@@ -56,6 +56,12 @@ inline ExteriorPair exterior_pair(const Bounds& b,bool red,float clearance,float
  const float z=b.hi.z+0.08f;
  return {{{x,cy+y,z,LampKind::World,50},{x,cy-y,z,LampKind::World,50}}};
 }
+// Optional single-source layout: same lateral and vertical placement,
+// midpoint of the two original sources, total phase intensity preserved.
+inline Lamp combined_exterior(const ExteriorPair& pair){
+ const auto& a=pair.lamps[0];const auto& b=pair.lamps[1];
+ return {(a.x+b.x)*0.5f,(a.y+b.y)*0.5f,(a.z+b.z)*0.5f,LampKind::World,a.weight+b.weight};
+}
 // Boost actual blue phase, including the blue/white scheme; cap total at 1200.
 inline unsigned phase_intensity(unsigned base,bool first,unsigned scheme,unsigned bluePercent){
  const bool blue=scheme==2?first:!first;

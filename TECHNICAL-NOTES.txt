@@ -1,3 +1,22 @@
+VIbrant 0.13.0 - Performance & Audio Update
+- Retains 0.12.7 rendering optimizations and the tested 0.12.10 mode/pattern event logic.
+- Confirmation audio uses an event-driven worker; no new controller hooks or per-frame audio polling.
+- Public audio is original synthesized PCM; not the previously tested supplied recording.
+- No air horn implementation or replacement siren sounds; phase capture disabled by default.
+- The public build and original-tone variant need live-game verification. Offline helper tests are not an in-game test.
+
+VIbrant 0.12.6 - Performance Beta (change notes)
+- Default player and parked geometry, intensity, range, cadence and siren controls unchanged.
+- AI distance LOD uses the most recent scan distance (500ms tracked / 1000ms idle).
+  Threshold 50m with 5m hysteresis; optional disable via AISingleEmitterDistance=0.
+  Single emitter uses midpoint and combined intensity; spatial distribution can differ.
+- Optional PlayerEmitters=1 for separate GPU-cost A/B test; default 2.
+- Full-handle emergency classification memo, 128 entries, 2000ms TTL. Recheck existence and lights independently. Classification changes may take up to 2s plus scan interval to appear.
+- Periodic counters batched in bounded 8KiB buffer. New counters for classification cache and single-emitter batches. No timing capture enabled by default.
+- 15 offline tests passed; actual game FPS and LOD visual behavior unverified.
+
+Previous technical notes retained below for history.
+
 VIbrant 0.12.5 - Public Beta (technical notes)
 Emergency Lighting Enhancement by Proper
 Target: LarpCity Xbox Series 1.0.2.1, exact image/signature checked.
@@ -123,3 +142,22 @@ The capture is a candidate timing investigation, not a completed synchronization
 PUBLIC BETA (0.12.5):
 Same restoration and lighting logic as 0.12.4, with phase capture off by default,
 a public beta version banner and release documentation. No new live-game verification.
+
+PERFORMANCE BETA (0.12.7):
+Default one combined player/parked emitter at same midpoint lateral/height and
+38 m radius. Full requested phase intensity; actual visual parity unverified.
+AI radius 32 m, tracking radius 80 m, LOD 25 m (20/30 m hysteresis), 750/1250 ms
+active/idle scan. Four-car cap retained. Restore v0.12.6 layout and cadence using
+presets/VIbrant-Detail.ini. AILightRangeMeters=0 inherits player range.
+CPU: fixed-size reads compiled inline; freestanding x64 memset/memcpy use
+explicit REP STOSB/MOVSB (verified object disassembly, Windows ABI DF clear).
+Sparse per-update query cache avoids clearing unused slots; full cache falls
+back to direct calls. Shared two-second emergency classification memo keyed by
+full handles; cached negative candidates skip existence checks until expiry;
+positive draw candidates still need existing entity and active lights. Model
+and vehicle position checks unchanged. No new hooks or memory patches.
+Keyboard polling limited to valid lights-only mode, edges re-armed on entry.
+Same wash patterns skip needless sound query; factory selection unchanged.
+No reduced active cadence, skipped safety checks, or artificial frame skipping.
+Runtime log adds configured AI radius/cadence and cached negative skip count.
+Offline tests cannot establish game ABI behavior, actual FPS or appearance.

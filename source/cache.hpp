@@ -5,14 +5,13 @@
 // siren state is carried across ticks, and writes invalidate the target.
 struct TickQueries {
  struct Entry {Handle h{}; unsigned known=0,values=0;};
- Entry entries[16]{}; unsigned hits=0,misses=0;
- void begin(){for(auto& e:entries)e={};}
- void invalidate(Handle h){for(auto& e:entries)if(e.h==h)e={};}
+ Entry entries[16]{}; unsigned hits=0,misses=0,used=0;
+ void begin(){used=0;}
+ void invalidate(Handle h){for(unsigned i=0;i<used;++i)if(entries[i].h==h){entries[i].known=0;entries[i].values=0;}}
  template<class F> bool get(Handle h,unsigned flag,F query){
   if(!h.valid())return false;
-  Entry* empty=nullptr;
-  for(auto& e:entries){if(e.h==h){if(e.known&flag){++hits;return (e.values&flag)!=0;}++misses;bool v=query();e.known|=flag;if(v)e.values|=flag;else e.values&=~flag;return v;}if(!e.h.valid()&&!empty)empty=&e;}
-  ++misses;bool v=query();if(empty)*empty={h,flag,v?flag:0u};return v;
+  for(unsigned i=0;i<used;++i){auto& e=entries[i];if(e.h==h){if(e.known&flag){++hits;return (e.values&flag)!=0;}++misses;bool v=query();e.known|=flag;if(v)e.values|=flag;else e.values&=~flag;return v;}}
+  ++misses;bool v=query();if(used<16)entries[used++]={h,flag,v?flag:0u};return v;
  }
 };
 // Only model bounds are reused across ticks. World coordinates are always

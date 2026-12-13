@@ -18,3 +18,10 @@ VirtualQuery
 GetPrivateProfileIntA
 
 GetCurrentProcessId
+
+LoadLibraryExW
+GetProcAddress
+FreeLibrary
+CreateEventW
+SetEvent
+WaitForSingleObject

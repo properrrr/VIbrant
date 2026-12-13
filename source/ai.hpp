@@ -1,6 +1,6 @@
 #pragma once
 #include "cache.hpp"
-struct AIEntry {Handle h{};FlashClock clock{};GeometryMemo geometry{};};
+struct AIEntry {Handle h{};FlashClock clock{};GeometryMemo geometry{};bool far=false;};
 struct AITracker {
  static constexpr unsigned capacity=4;
  AIEntry cars[capacity]{};unsigned count=0;
@@ -24,3 +24,28 @@ struct AISelection {
   handles[at]=h;distances[at]=d;return true;
  }
 };
+
+// Short-lived classification only. Existence and active lights are still checked
+// separately. Full handles prevent aliasing by low-word reuse.
+struct EmergencyMemo {
+ struct Entry {Handle h{};u64 until=0;bool emergency=false;};
+ Entry entries[128]{};unsigned hits=0,reads=0,next=0;
+ // A still-valid negative classification needs no existence query: it cannot
+ // be drawn anyway. Positive entries always pass the original existence check.
+ bool cachedNegative(Handle h,u64 now){if(!h.valid())return false;for(const auto& e:entries)if(e.h==h&&now<e.until&&!e.emergency){++hits;return true;}return false;}
+ template<class F> bool get(Handle h,u64 now,F query){
+  if(!h.valid())return false;
+  Entry* slot=nullptr;
+  for(auto& e:entries){if(e.h==h){if(now<e.until){++hits;return e.emergency;}slot=&e;break;}if(!slot&&(!e.h.valid()||now>=e.until))slot=&e;}
+  if(!slot)slot=&entries[next++%128];
+  bool v=query();++reads;*slot={h,now+2000,v};return v;
+ }
+};
+// Distance from the last accepted scan. Hysteresis avoids switching geometry
+// repeatedly near the threshold. Zero disables the single-emitter AI LOD.
+inline bool distant_lighting(bool wasFar,float distanceSquared,unsigned threshold){
+ if(!threshold||!(distanceSquared>=0))return false;
+ float edge=(float)threshold+(wasFar?-5.f:5.f);
+ if(edge<1)edge=1;
+ return distanceSquared>=edge*edge;
+}

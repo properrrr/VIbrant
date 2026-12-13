@@ -12,6 +12,8 @@
 #include "hotkeys.hpp"
 #include "pattern_guard.hpp"
 #include "restore_check.hpp"
+#include "pattern_chirp.hpp"
+#include "chirp_wav.hpp"
 using byte=unsigned char; using up=unsigned long long; using DWORD=unsigned long; using BOOL=int; using PTR=void*;
 #define IMP extern "C" __declspec(dllimport)
 IMP PTR __stdcall GetCurrentProcess();
@@ -23,6 +25,12 @@ IMP u64 __stdcall GetTickCount64();
 IMP void __stdcall Sleep(DWORD);
 IMP PTR __stdcall CreateThread(PTR,u64,DWORD(__stdcall*)(PTR),PTR,DWORD,DWORD*);
 IMP BOOL __stdcall CloseHandle(PTR);
+IMP PTR __stdcall LoadLibraryExW(const wchar_t*,PTR,DWORD);
+IMP PTR __stdcall GetProcAddress(PTR,const char*);
+IMP BOOL __stdcall FreeLibrary(PTR);
+IMP PTR __stdcall CreateEventW(PTR,BOOL,BOOL,const wchar_t*);
+IMP BOOL __stdcall SetEvent(PTR);
+IMP DWORD __stdcall WaitForSingleObject(PTR,DWORD);
 IMP BOOL __stdcall DisableThreadLibraryCalls(PTR);
 IMP BOOL __stdcall GetModuleHandleExA(DWORD,const char*,PTR*);
 IMP DWORD __stdcall GetModuleFileNameA(PTR,char*,DWORD);
@@ -37,19 +45,51 @@ struct MBI{PTR base,allocation;DWORD allocProtect;unsigned short partition; unsi
 IMP u64 __stdcall VirtualQuery(const void*,MBI*,u64);
 extern "C" unsigned __int64 __readgsqword(unsigned long);
 #pragma intrinsic(__readgsqword)
-extern "C" void* memset(void* p,int c,u64 n){auto* q=(volatile byte*)p;for(u64 i=0;i<n;i++)q[i]=(byte)c;return p;}
-extern "C" void* memcpy(void* p,const void* s,u64 n){auto* q=(volatile byte*)p;auto* r=(const byte*)s;for(u64 i=0;i<n;i++)q[i]=r[i];return p;}
-static unsigned rangeMeters=38,intensityPercent=600,clearanceCm=150,spreadPercent=160,stage1Pattern=7,stage2Pattern=7,colorScheme=1;
+// Windows x64 ABI requires DF clear. Use explicit string instructions rather
+// than a compiler-recognized memset intrinsic that could recurse into itself.
+extern "C" void* memset(void* p,int c,u64 n){auto* d=(byte*)p;__asm__ volatile("rep stosb" : "+D"(d),"+c"(n) : "a"((byte)c) : "memory");return p;}
+extern "C" void* memcpy(void* p,const void* s,u64 n){auto* d=(byte*)p;auto* r=(const byte*)s;__asm__ volatile("rep movsb" : "+D"(d),"+S"(r),"+c"(n) : : "memory");return p;}
+static unsigned rangeMeters=38,intensityPercent=800,clearanceCm=150,spreadPercent=160,stage1Pattern=7,stage2Pattern=7,colorScheme=1;
 static unsigned blueIntensityPercent=104,longitudinalSpreadPercent=125,parkedRange=80;
 static bool stages=true,environmental=true,parkedEngineEnabled=true,allowStickBlip=true,blipAvailable=false;
-static bool keyFactory=true, keyPrevious=true, patternGuardEnabled=true;
+static bool keyFactory=true, keyPrevious=true, patternGuardEnabled=true, patternSound=true, modeSound=true;
 static DWORD processId=0;
 static bool factoryEnabled=false,aiFlagEnabled=true,modeReadEnabled=false,phaseProbeConfigured=false,phaseProbeEnabled=false;static unsigned factoryFirst=2;
-static bool aiEnabled=true;static unsigned aiLimit=4,aiRange=100,aiPattern=7;
+static bool aiEnabled=true;static unsigned aiLimit=4,aiRange=80,aiPattern=7,aiLodDistance=25,playerEmitters=1,aiLightRange=32,aiScanActive=750,aiScanIdle=1250;
 static unsigned blipUpdates=0,blipDebounces=0;static PTR self;static PTR logfile=(PTR)-1;static byte* base;
 static constexpr u32 imageSize=0x0b06d000,stamp=0x6af783d4;
 static constexpr byte prologue[]={0x41,0x57,0x41,0x56,0x41,0x55,0x41,0x54,0x56,0x57,0x55,0x53,0x48,0x81,0xec,0xd8,0x04,0,0};
-static void log(const char* s){if(logfile==(PTR)-1)return;DWORD n=0,w;while(s[n])++n;WriteFile(logfile,s,n,&w,nullptr);WriteFile(logfile,"\r\n",2,&w,nullptr);}
+static char reportBuffer[8192];static unsigned reportSize=0;static bool batchingReport=false;
+static void flushReport(){if(reportSize&&logfile!=(PTR)-1){DWORD w;WriteFile(logfile,reportBuffer,reportSize,&w,nullptr);}reportSize=0;}
+static void log(const char* s){if(logfile==(PTR)-1)return;DWORD n=0,w;while(s[n])++n;
+ if(batchingReport&&n+2<=sizeof(reportBuffer)){if(reportSize+n+2>sizeof(reportBuffer))flushReport();memcpy(reportBuffer+reportSize,s,n);reportSize+=n;reportBuffer[reportSize++]='\r';reportBuffer[reportSize++]='\n';return;}
+ WriteFile(logfile,s,n,&w,nullptr);WriteFile(logfile,"\r\n",2,&w,nullptr);}
+
+// Built-in PCM tone. Audio is initialized off the game thread; only an event
+// signal is sent on confirmed manual selection or observed mode transition. No polling, file reads or audio
+// playback on the script hook. Auto-reset event coalesces rapid requests.
+using PlaySoundFn=BOOL(__stdcall*)(const char*,PTR,DWORD);
+static PlaySoundFn playTone=nullptr;static PTR toneEvent=nullptr;
+static DWORD __stdcall toneWorker(PTR event){
+ while(WaitForSingleObject(event,0xffffffffUL)==0){
+  // SND_MEMORY | SND_NODEFAULT | SND_NOSTOP; synchronous on this worker only.
+  playTone(reinterpret_cast<const char*>(chirp_wav),nullptr,0x16);
+ }
+ return 0;
+}
+static void initTone(){
+ if(!patternSound&&!modeSound)return;
+ PTR module=LoadLibraryExW(L"winmm.dll",nullptr,0x800); // System32 only
+ if(!module){log("pattern sound unavailable; WinMM load failed");return;}
+ playTone=reinterpret_cast<PlaySoundFn>(GetProcAddress(module,"PlaySoundA"));
+ if(!playTone){FreeLibrary(module);log("pattern sound unavailable; playback export missing");return;}
+ toneEvent=CreateEventW(nullptr,0,0,nullptr);
+ if(!toneEvent){FreeLibrary(module);playTone=nullptr;log("pattern sound unavailable; event creation failed");return;}
+ PTR thread=CreateThread(nullptr,0,&toneWorker,toneEvent,0,nullptr);
+ if(!thread){CloseHandle(toneEvent);toneEvent=nullptr;FreeLibrary(module);playTone=nullptr;log("pattern sound unavailable; worker creation failed");return;}
+ CloseHandle(thread); // module, event and pinned mod live for the game process
+ log("pattern confirmation sound ready; event-driven audio worker");
+}
 static void openlog(){char path[1024]{};DWORD n=GetModuleFileNameA(self,path,1000);if(!n||n>=1000)return;while(n&&path[n-1]!='\\'&&path[n-1]!='/')--n;const char name[]="VIbrant.log";memcpy(path+n,name,sizeof(name));logfile=CreateFileA(path,0x40000000,3,nullptr,2,0x80,nullptr);}
 static void config(){char path[1024]{};DWORD n=GetModuleFileNameA(self,path,1000);if(!n||n>=1000){environmental=false;stages=false;return;}while(n&&path[n-1]!='\\'&&path[n-1]!='/')--n;const char name[]="VIbrant.ini";memcpy(path+n,name,sizeof(name));
  colorScheme=GetPrivateProfileIntA("Lighting","ColorScheme",1,path);if(colorScheme<1||colorScheme>2)colorScheme=1;
@@ -61,7 +101,7 @@ static void config(){char path[1024]{};DWORD n=GetModuleFileNameA(self,path,1000
  parkedEngineEnabled=GetPrivateProfileIntA("Siren","ParkedKeepEngine",1,path)==1;
  environmental=GetPrivateProfileIntA("Lighting","Enabled",1,path)==1;
  rangeMeters=GetPrivateProfileIntA("Lighting","RangeMeters",38,path);if(rangeMeters<1||rangeMeters>60)rangeMeters=38;
- intensityPercent=GetPrivateProfileIntA("Lighting","IntensityPercent",600,path);if(intensityPercent>1200)intensityPercent=1200;
+ intensityPercent=GetPrivateProfileIntA("Lighting","IntensityPercent",800,path);if(intensityPercent>1200)intensityPercent=1200;
  blueIntensityPercent=GetPrivateProfileIntA("Lighting","BlueIntensityPercent",104,path);if(blueIntensityPercent<50||blueIntensityPercent>150)blueIntensityPercent=104;
  longitudinalSpreadPercent=GetPrivateProfileIntA("Lighting","LongitudinalSpreadPercent",125,path);if(longitudinalSpreadPercent<30||longitudinalSpreadPercent>150)longitudinalSpreadPercent=125;
  parkedRange=GetPrivateProfileIntA("Lighting","ParkedRangeMeters",80,path);if(parkedRange>200)parkedRange=80;
@@ -70,14 +110,21 @@ static void config(){char path[1024]{};DWORD n=GetModuleFileNameA(self,path,1000
  stage1Pattern=GetPrivateProfileIntA("Patterns","LightsOnly",7,path);if(stage1Pattern<1||stage1Pattern>7)stage1Pattern=7;
  aiEnabled=GetPrivateProfileIntA("Lighting","AIEnabled",1,path)==1;
  aiLimit=GetPrivateProfileIntA("Lighting","MaxAIVehicles",4,path);if(aiLimit>4)aiLimit=4;
- aiRange=GetPrivateProfileIntA("Lighting","AIRangeMeters",100,path);if(aiRange<10||aiRange>120)aiRange=100;
+ aiRange=GetPrivateProfileIntA("Lighting","AIRangeMeters",80,path);if(aiRange<10||aiRange>120)aiRange=80;
+ aiLodDistance=GetPrivateProfileIntA("Performance","AISingleEmitterDistance",25,path);if(aiLodDistance&&(aiLodDistance<20||aiLodDistance>120))aiLodDistance=25;
+ playerEmitters=GetPrivateProfileIntA("Performance","PlayerEmitters",1,path);if(playerEmitters!=1)playerEmitters=2;
+ aiLightRange=GetPrivateProfileIntA("Performance","AILightRangeMeters",32,path);if(aiLightRange>60)aiLightRange=32; // 0 uses player range
+ aiScanActive=GetPrivateProfileIntA("Performance","AIActiveScanMs",750,path);if(aiScanActive<500||aiScanActive>2000)aiScanActive=750;
+ aiScanIdle=GetPrivateProfileIntA("Performance","AIIdleScanMs",1250,path);if(aiScanIdle<1000||aiScanIdle>3000)aiScanIdle=1250;
  aiPattern=GetPrivateProfileIntA("Patterns","AI",7,path);if(aiPattern<1||aiPattern>7)aiPattern=7;
+ patternSound=GetPrivateProfileIntA("Audio","PatternSound",1,path)==1;
+ modeSound=GetPrivateProfileIntA("Audio","ModeSound",1,path)==1;
  keyFactory=GetPrivateProfileIntA("Hotkeys","EndFactoryCycle",1,path)==1;
  keyPrevious=GetPrivateProfileIntA("Hotkeys","PageDownFactoryPrevious",1,path)==1;
  patternGuardEnabled=GetPrivateProfileIntA("FactoryPatterns","ProtectFromManualSiren",1,path)==1;
  stage2Pattern=GetPrivateProfileIntA("Patterns","LightsAndSiren",7,path);if(stage2Pattern<1||stage2Pattern>7)stage2Pattern=7;
 }
-template<class T> static T read(const void* p){T t;memcpy(&t,p,sizeof(t));return t;}
+template<class T> static T read(const void* p){T t;__builtin_memcpy_inline(&t,p,sizeof(t));return t;}
 static bool readable(up p,u64 n){MBI m{};return p>=0x10000&&p+n>=p&&VirtualQuery((PTR)p,&m,sizeof(m))&&m.state==0x1000&&!(m.protect&0x101)&&(m.protect&0xee)&&p+n<=(up)m.base+m.size;}
 static bool executable(up p){MBI m{};return VirtualQuery((PTR)p,&m,sizeof(m))&&m.state==0x1000&&!(m.protect&0x101)&&(m.protect&0xf0);}
 static bool image_match(byte* b){__try{if(!readable((up)b,0x1000)||read<unsigned short>(b)!=0x5a4d)return false;u32 pe=read<u32>(b+0x3c);if(pe>0xe00||read<u32>(b+pe)!=0x4550||read<unsigned short>(b+pe+4)!=0x8664)return false;return read<u32>(b+pe+8)==stamp&&read<u32>(b+pe+24+56)==imageSize;}__except(1){return false;}}
@@ -101,8 +148,8 @@ static bool position_ok(Result r){float x=asfloat((u32)r.a),y=asfloat((u32)(r.a>
 static void lognum(const char* prefix,unsigned v){char b[100]{};unsigned n=0;while(prefix[n]&&n<75){b[n]=prefix[n];++n;}char d[12];unsigned k=0;do{d[k++]=char('0'+v%10);v/=10;}while(v);while(k)b[n++]=d[--k];log(b);}
 static Handle handle(Result r){return {r.a,r.b};}
 static bool yes(Result r){return (u32)r.a!=0;}
-static unsigned detectReason=0;
-struct Game {TickQueries cache;Handle cachedPed{};bool pedKnown=false;void begin(){cache.begin();pedKnown=false;}Handle ped(){if(!pedKnown){cachedPed=handle(call(0));pedKnown=true;}return cachedPed;} Handle driven(){Handle p=ped();if(!p.valid()){detectReason=1;return {};}Handle v=handle(call(1,3,p.lo,p.hi,0));if(!v.valid()){detectReason=2;return {};}if(!exists(v)){detectReason=3;return {};}if(!(handle(call(2,3,v.lo,v.hi,0xffffffffu))==p)){detectReason=4;return {};}if(!yes(call(3,2,v.lo,v.hi))&&(u32)call(4,2,v.lo,v.hi).a!=18){detectReason=5;return {};}detectReason=6;return v;}
+static unsigned detectReason=0;static EmergencyMemo emergencyMemo;
+struct Game {TickQueries cache;Handle cachedPed{};bool pedKnown=false;u64 now=0;void begin(u64 t){now=t;cache.begin();pedKnown=false;}Handle ped(){if(!pedKnown){cachedPed=handle(call(0));pedKnown=true;}return cachedPed;} Handle driven(){Handle p=ped();if(!p.valid()){detectReason=1;return {};}Handle v=handle(call(1,3,p.lo,p.hi,0));if(!v.valid()){detectReason=2;return {};}if(!exists(v)){detectReason=3;return {};}if(!(handle(call(2,3,v.lo,v.hi,0xffffffffu))==p)){detectReason=4;return {};}if(!emergencyMemo.get(v,now,[&]{return yes(call(3,2,v.lo,v.hi))||(u32)call(4,2,v.lo,v.hi).a==18;})){detectReason=5;return {};}detectReason=6;return v;}
  bool occupied(Handle h){return handle(call(2,3,h.lo,h.hi,0xffffffffu)).valid();}
  bool exists(Handle h){return cache.get(h,1,[&]{return yes(call(9,2,h.lo,h.hi));});}
  bool nearby(Handle h,unsigned range){Handle ped=this->ped();if(!ped.valid()||!exists(ped))return false;
@@ -198,7 +245,7 @@ static unsigned actualPattern(Handle h){
  __except(1){modeReadEnabled=false;phaseProbeEnabled=false;log("lighting component reader fault; mode verification disabled");return 0xffffffffu;}
 }
 
-static FactoryChoice factoryChoice;static RestoreCheck restoreCheck;
+static FactoryChoice factoryChoice;static RestoreCheck restoreCheck;static PatternChirp pendingChirp;
 static unsigned restoreRetries=0,restoreMatches=0,restoreUnconfirmed=0;
 static Handle protectedCar{};static unsigned protectedStage=0,protectedPattern=0,guardWrites=0;
 static bool guardLive=false,guardFault=false;
@@ -237,10 +284,11 @@ static void requestFactory(unsigned p,bool initial){
  if(yes(call(17,3,current.lo,current.hi,factory_patterns[p]))){++factoryObserved;log("requested factory group active immediately (not flash-phase proof)");}
 }
 static void updateFactory(u64 now){
- if(!factoryEnabled)return;
+ if(!factoryEnabled){pendingChirp.reset();return;}
  __try{
   bool on=current.valid()&&game.lights(current);
   unsigned desired=state.stage==1?factoryFirst:pursuit_pattern;
+  if(pendingChirp.pattern)pendingChirp.valid(current,state.stage,desired,on,state.restoring!=0,now);
   if(!on||state.restoring||!(current==protectedCar)||state.stage!=protectedStage){protectedCar={};protectedStage=protectedPattern=0;}
   if(!restoreCheck.same(current,state.stage,desired,on,state.restoring!=0))restoreCheck.reset();
   unsigned p=factoryChoice.due(current,state.stage,on,state.restoring!=0,now,factoryFirst);
@@ -252,9 +300,11 @@ static void updateFactory(u64 now){
   lognum("factory restore actual mode (4294967295=unknown): ",actual);
   auto action=restoreCheck.observe(now,actual);
   if(action==RestoreAction::Retry){++restoreRetries;requestFactory(desired,false);}
-  else if(action==RestoreAction::Match)++restoreMatches;
+  else if(action==RestoreAction::Match){++restoreMatches;
+   if(pendingChirp.confirmed(actual)&&toneEvent)SetEvent(toneEvent);
+  }
   else if(action==RestoreAction::Unconfirmed){++restoreUnconfirmed;log("factory restore not confirmed; bounded checks ended");}
- }__except(1){factoryEnabled=false;restoreCheck.reset();log("factory selection fault; disabled for session; restart if abnormal");}
+ }__except(1){factoryEnabled=false;restoreCheck.reset();pendingChirp.reset();log("factory selection fault; disabled for session; restart if abnormal");}
 }
 // Opt-in diagnostic only. Sample bounded vehicle lighting component words,
 // not arbitrary pointer targets. Log initial image then only changed words.
@@ -272,14 +322,18 @@ static void capturePhase(u64 now){
  for(unsigned i=0;i<0x1c8/4;++i){u32 v=read<u32>((PTR)(c+4ULL*i));if(!phaseSamples||v!=phaseWords[i]){lognum("phase word offset decimal: ",i*4);phaseHex("phase word: ",v);}phaseWords[i]=v;}
  ++phaseSamples;if(phaseSamples==120){log("PHASE CAPTURE END: sample limit");phaseProbeEnabled=false;}
 }
-static void draw(Handle h,u64 now,FlashClock& clock,GeometryMemo& memo,bool npc){
+static unsigned aiSingleBatches=0,playerSingleBatches=0;
+static void draw(Handle h,u64 now,FlashClock& clock,GeometryMemo& memo,bool npc,bool single=false){
  bool on=h.valid()&&game.exists(h)&&(npc?aiLights(h,now):game.lights(h));
- unsigned pattern=npc?aiPattern:((stages&&h==current?state.stage==2:(on&&game.sound(h)))?stage2Pattern:stage1Pattern);
+ unsigned pattern=npc?aiPattern:stage1Pattern;
+ if(!npc&&stage1Pattern!=stage2Pattern&&(stages&&h==current?state.stage==2:(on&&game.sound(h))))pattern=stage2Pattern;
  Pulse p=clock.update(h,on,now,pattern);if(!on){memo.reset();return;}if(!p.red&&!p.blue)return;
  Bounds b{};if(!memo.get(h,now,b,[&](Bounds& out){return modelGeometry(h,out);}))return;
  ExteriorPair positions=exterior_pair(b,p.red,clearanceCm/100.0f,spreadPercent/100.0f,longitudinalSpreadPercent/100.0f);
  unsigned phaseIntensity=phase_intensity(intensityPercent,p.red,colorScheme,blueIntensityPercent);
- for(const auto& lamp:positions.lamps)cast(h,lamp.x,lamp.y,lamp.z,p.red,rangeMeters,phaseIntensity*lamp.weight/100);
+ unsigned drawRange=npc&&aiLightRange?aiLightRange:rangeMeters;
+ if(single){auto lamp=combined_exterior(positions);cast(h,lamp.x,lamp.y,lamp.z,p.red,drawRange,phaseIntensity*lamp.weight/100);if(npc)++aiSingleBatches;else ++playerSingleBatches;}
+ else for(const auto& lamp:positions.lamps)cast(h,lamp.x,lamp.y,lamp.z,p.red,drawRange,phaseIntensity*lamp.weight/100);
  if(!npc&&!(h==current))++parkedBatches;
 }
 static u64 lastVehicleTick=0;static unsigned maxVehicleTickGap=0;
@@ -300,15 +354,15 @@ static void updateLighting(u64 now){
  bool drawNow=true;
  __try{drawNow=lightingFrame();}__except(1){frameCounterAvailable=false;coverage.inactive();log("frame counter probe fault; frame dedup disabled");}
  if(!drawNow)return;
- __try{draw(parked.car,now,playerClock,geometry,false);}__except(1){environmental=false;lognum("world light fault, disabled; native index ",activeNative);}
+ __try{draw(parked.car,now,playerClock,geometry,false,playerEmitters==1);}__except(1){environmental=false;lognum("world light fault, disabled; native index ",activeNative);}
 }
 // Bounded nearby-vehicle scan, based on the supplied VISE managed scrArray ABI.
 // Copy handles before other native calls; do not retain array pointers.
 static AITracker ai;static FrameCoverage aiCoverage;static u64 aiNextScan=0;
 static unsigned aiScans=0,aiDraws=0,aiArrayErrors=0,aiCandidates=0,aiLightCalls=0;
-static unsigned aiExcluded=0,aiMissing=0,aiNotEmergency=0,aiLightsOff=0,aiOutOfRange=0,aiInvalidPos=0,aiQualifying=0,aiTruncated=0,aiPeak=0,aiNoDraw=0;
+static unsigned aiExcluded=0,aiMissing=0,aiNotEmergency=0,aiLightsOff=0,aiOutOfRange=0,aiInvalidPos=0,aiQualifying=0,aiTruncated=0,aiPeak=0,aiNoDraw=0,aiNegativeSkips=0;
 static void scanAI(u64 now){
- if(now<aiNextScan)return;aiNextScan=now+(ai.count?500:1000);++aiScans;
+ if(now<aiNextScan)return;aiNextScan=now+(ai.count?aiScanActive:aiScanIdle);++aiScans;
  AISelection selected;Handle ped=game.ped();
  if(!ped.valid()||!game.exists(ped)){ai.replace(selected.handles,0);return;}
  alignas(16) u64 raw[8]{};call(14,3,ped.lo,ped.hi,(up)raw);up arr=raw[0];
@@ -320,9 +374,10 @@ static void scanAI(u64 now){
  Result origin{};bool originKnown=false;
  for(unsigned i=0;i<copied;++i){Handle h=candidates[i];
   if(!AITracker::eligible(h,current,parked.car)){++aiExcluded;continue;}
+  if(emergencyMemo.cachedNegative(h,now)){++aiCandidates;++aiNotEmergency;++aiNegativeSkips;continue;}
   if(!game.exists(h)){++aiMissing;continue;}
   ++aiCandidates;
-  if(!yes(call(3,2,h.lo,h.hi))&&(u32)call(4,2,h.lo,h.hi).a!=18){++aiNotEmergency;continue;}
+  if(!emergencyMemo.get(h,now,[&]{return yes(call(3,2,h.lo,h.hi))||(u32)call(4,2,h.lo,h.hi).a==18;})){++aiNotEmergency;continue;}
   if(!aiLights(h,now)){++aiLightsOff;continue;}
   if(!originKnown){origin=call(12,4,ped.lo,ped.hi,pack(0,0),bits(0));originKnown=true;}
   Result pos=call(12,4,h.lo,h.hi,pack(0,0),bits(0));
@@ -332,7 +387,9 @@ static void scanAI(u64 now){
   if(distance>(float)(aiRange*aiRange)){++aiOutOfRange;continue;}
   ++aiQualifying;selected.add(h,distance,aiLimit);
  }
- ai.replace(selected.handles,selected.count);if(ai.count>aiPeak)aiPeak=ai.count;
+ ai.replace(selected.handles,selected.count);
+ for(unsigned i=0;i<ai.count;++i)ai.cars[i].far=distant_lighting(ai.cars[i].far,selected.distances[i],aiLodDistance);
+ if(ai.count>aiPeak)aiPeak=ai.count;
 }
 static void updateAI(u64 now){
  if(!environmental||!aiEnabled)return;
@@ -340,7 +397,7 @@ static void updateAI(u64 now){
   scanAI(now);if(!ai.count){aiCoverage.inactive();return;}
   if(frameCounterAvailable&&!aiCoverage.observe(sampledFrame()))return;
   for(unsigned i=0;i<ai.count;++i){auto& e=ai.cars[i];if(!AITracker::eligible(e.h,current,parked.car))continue;
-   unsigned before=worldCalls;draw(e.h,now,e.clock,e.geometry,true);unsigned delta=worldCalls-before;aiLightCalls+=delta;if(delta)++aiDraws;else ++aiNoDraw;
+   unsigned before=worldCalls;draw(e.h,now,e.clock,e.geometry,true,e.far);unsigned delta=worldCalls-before;aiLightCalls+=delta;if(delta)++aiDraws;else ++aiNoDraw;
   }
  }__except(1){aiEnabled=false;ai.count=0;lognum("AI lighting fault; disabled; native index ",activeNative);}
 }
@@ -348,7 +405,8 @@ static void updateAI(u64 now){
 // per 30ms, from the existing accepted script path. No input consumption.
 static KeyEdges keys;static u64 nextKeys=0;
 static void updateHotkeys(u64 now){
- if(!(keyFactory||keyPrevious)||now<nextKeys)return;
+ if(!(keyFactory||keyPrevious)||!stages||!current.valid()||state.stage!=1||state.restoring){keys.sample(false,0);return;}
+ if(now<nextKeys)return;
  nextKeys=now+30;DWORD owner=0;PTR window=GetForegroundWindow();
  bool focused=window&&GetWindowThreadProcessId(window,&owner)&&owner==processId;
  unsigned down=0;
@@ -363,6 +421,7 @@ static void updateHotkeys(u64 now){
  for(unsigned i=0;i<4;++i){candidate=(pressed&2)?next_factory(candidate):prev_factory(candidate);
   if(yes(call(24,3,current.lo,current.hi,factory_patterns[candidate]))){found=true;break;}}
  if(!found){log("no selectable factory pattern found");return;}
+ if(patternSound&&toneEvent&&modeReadEnabled)pendingChirp.arm(current,p,candidate,now);
  p=candidate;factoryChoice={};restoreCheck.reset();lognum("saved lights-only factory pattern: ",p);
 }
 static ContextRetry contextRetry;
@@ -370,8 +429,8 @@ static void detour(PTR thread){
  if(_InterlockedCompareExchange(&busy,1,0)==0){u64 now=GetTickCount64();++hookHits;
  if(!disabled&&now-started>=2000&&now>=nextTick&&contextRetry.allow()){
   bool accepted=ready(thread);contextRetry.result(accepted);
-  if(accepted){++readyHits;game.begin();frameSampled=false;
-   __try{if(stages){state.tick(game);current=state.car;}else{current=game.driven();}++ticks;
+  if(accepted){++readyHits;game.begin(now);frameSampled=false;
+   __try{if(stages){bool changed=state.tick(game);current=state.car;if(changed&&modeSound&&toneEvent)SetEvent(toneEvent);}else{current=game.driven();}++ticks;
     if(current.valid()){if(lastVehicleTick){u64 gap=now-lastVehicleTick;if(gap>maxVehicleTickGap&&gap<0xffffffffULL)maxVehicleTickGap=(unsigned)gap;}lastVehicleTick=now;}else lastVehicleTick=0;
     if(blipAvailable){__try{updateStick();}__except(1){blipAvailable=false;lognum("stick blip suppression fault; disabled; native index ",activeNative);}}
     if(detectReason!=lastReason){lastReason=detectReason;lognum("vehicle detection code: ",lastReason);}
@@ -383,20 +442,20 @@ static void detour(PTR thread){
   }else if(readyReason==5)++noResourceRejections;
  }
  if(disabled&&guardLive)setPatternGuard(false);
- if(now>=nextReport){nextReport=now+15000;lognum("hook entries: ",hookHits);lognum("context guard attempts: ",contextRetry.attempts);lognum("context retry skips: ",contextRetry.skipped);lognum("ready entries: ",readyHits);lognum("resource context rejections: ",noResourceRejections);lognum("game ticks: ",ticks);lognum("native calls total: ",nativeCalls);lognum("same-tick query cache hits: ",game.cache.hits);lognum("same-tick query cache misses: ",game.cache.misses);lognum("model hash queries: ",modelQueries);lognum("geometry cache hits: ",geometry.hits);lognum("max emergency vehicle tick gap ms: ",maxVehicleTickGap);lognum("unique active game frames observed: ",coverage.unique);lognum("duplicate active frames skipped: ",coverage.duplicates);lognum("intervening game frames without accepted update: ",coverage.missed);lognum("max active game frame counter gap: ",coverage.maxGap);lognum("frame counter resets: ",coverage.resets);lognum("stick suppression updates: ",blipUpdates);lognum("stick debounces: ",blipDebounces);lognum("context gate code: ",readyReason);lognum("vehicle detection code: ",detectReason);lognum("exterior world light calls: ",worldCalls);lognum("parked lighting batches: ",parkedBatches);lognum("parked engine retain calls: ",parkedEngine.enables);lognum("parked engine release calls: ",parkedEngine.clears);lognum("invalid light positions: ",skippedPositions);lognum("model bounds reads: ",boundsReads);lognum("model bounds errors: ",boundsErrors);lognum("AI scans: ",aiScans);lognum("AI candidates inspected: ",aiCandidates);lognum("AI tracked vehicles: ",ai.count);lognum("AI lighting batches: ",aiDraws);lognum("AI exterior light calls: ",aiLightCalls);lognum("AI array errors: ",aiArrayErrors);lognum("AI peak tracked vehicles: ",aiPeak);lognum("AI scan excluded player/parked/invalid: ",aiExcluded);lognum("AI scan missing entity: ",aiMissing);lognum("AI scan non-emergency: ",aiNotEmergency);lognum("AI scan lights off: ",aiLightsOff);lognum("AI scan out of range: ",aiOutOfRange);lognum("AI scan invalid position: ",aiInvalidPos);lognum("AI scan qualifying observations: ",aiQualifying);lognum("AI scan truncated arrays: ",aiTruncated);lognum("AI attempted batches with no light calls: ",aiNoDraw);lognum("AI flag fallback reads: ",aiFlags.reads);lognum("AI flag fallback cache hits: ",aiFlags.hits);lognum("AI flag positive observations: ",aiFlagPositive);lognum("factory pattern requests: ",factoryRequests);lognum("factory pattern unavailable: ",factoryUnsupported);lognum("factory requested group observed: ",factoryObserved);lognum("factory restore retries: ",restoreRetries);lognum("factory restore matching checks: ",restoreMatches);lognum("factory restore unconfirmed checks: ",restoreUnconfirmed);lognum("phase samples: ",phaseSamples);lognum("manual-siren guard live: ",guardLive);lognum("manual-siren guard writes: ",guardWrites);}
+ if(now>=nextReport){nextReport=now+15000;batchingReport=true;lognum("hook entries: ",hookHits);lognum("context guard attempts: ",contextRetry.attempts);lognum("context retry skips: ",contextRetry.skipped);lognum("ready entries: ",readyHits);lognum("resource context rejections: ",noResourceRejections);lognum("game ticks: ",ticks);lognum("native calls total: ",nativeCalls);lognum("same-tick query cache hits: ",game.cache.hits);lognum("same-tick query cache misses: ",game.cache.misses);lognum("model hash queries: ",modelQueries);lognum("geometry cache hits: ",geometry.hits);lognum("max emergency vehicle tick gap ms: ",maxVehicleTickGap);lognum("unique active game frames observed: ",coverage.unique);lognum("duplicate active frames skipped: ",coverage.duplicates);lognum("intervening game frames without accepted update: ",coverage.missed);lognum("max active game frame counter gap: ",coverage.maxGap);lognum("frame counter resets: ",coverage.resets);lognum("stick suppression updates: ",blipUpdates);lognum("stick debounces: ",blipDebounces);lognum("context gate code: ",readyReason);lognum("vehicle detection code: ",detectReason);lognum("exterior world light calls: ",worldCalls);lognum("parked lighting batches: ",parkedBatches);lognum("parked engine retain calls: ",parkedEngine.enables);lognum("parked engine release calls: ",parkedEngine.clears);lognum("invalid light positions: ",skippedPositions);lognum("model bounds reads: ",boundsReads);lognum("model bounds errors: ",boundsErrors);lognum("AI scans: ",aiScans);lognum("AI candidates inspected: ",aiCandidates);lognum("AI tracked vehicles: ",ai.count);lognum("AI lighting batches: ",aiDraws);lognum("AI exterior light calls: ",aiLightCalls);lognum("AI array errors: ",aiArrayErrors);lognum("AI peak tracked vehicles: ",aiPeak);lognum("AI scan excluded player/parked/invalid: ",aiExcluded);lognum("AI scan missing entity: ",aiMissing);lognum("AI scan non-emergency: ",aiNotEmergency);lognum("AI cached negative skips: ",aiNegativeSkips);lognum("AI scan lights off: ",aiLightsOff);lognum("AI scan out of range: ",aiOutOfRange);lognum("AI scan invalid position: ",aiInvalidPos);lognum("AI scan qualifying observations: ",aiQualifying);lognum("AI scan truncated arrays: ",aiTruncated);lognum("AI attempted batches with no light calls: ",aiNoDraw);lognum("AI flag fallback reads: ",aiFlags.reads);lognum("AI flag fallback cache hits: ",aiFlags.hits);lognum("AI flag positive observations: ",aiFlagPositive);lognum("factory pattern requests: ",factoryRequests);lognum("factory pattern unavailable: ",factoryUnsupported);lognum("factory requested group observed: ",factoryObserved);lognum("factory restore retries: ",restoreRetries);lognum("factory restore matching checks: ",restoreMatches);lognum("factory restore unconfirmed checks: ",restoreUnconfirmed);lognum("phase samples: ",phaseSamples);lognum("manual-siren guard live: ",guardLive);lognum("manual-siren guard writes: ",guardWrites);lognum("emergency classification cache hits: ",emergencyMemo.hits);lognum("emergency classification cache reads: ",emergencyMemo.reads);lognum("AI single-emitter batches: ",aiSingleBatches);lognum("player single-emitter batches: ",playerSingleBatches);batchingReport=false;flushReport();}
  _InterlockedExchange(&busy,0);}original(thread);
 }
 static void jump(byte* p,up dest){p[0]=0xff;p[1]=0x25;for(int j=2;j<6;j++)p[j]=0;memcpy(p+6,&dest,8);}
 static bool install(){byte* p=base+0x03de2550;if(!executable((up)p))return false;for(unsigned i=0;i<sizeof(prologue);i++)if(p[i]!=prologue[i])return false;auto t=(byte*)VirtualAlloc(nullptr,64,0x3000,4);if(!t)return false;memcpy(t,p,sizeof(prologue));jump(t+sizeof(prologue),(up)(p+sizeof(prologue)));DWORD old;if(!VirtualProtect(t,64,0x20,&old)){VirtualFree(t,0,0x8000);return false;}FlushInstructionCache(GetCurrentProcess(),t,64);original=(Tick)t;byte patch[sizeof(prologue)];jump(patch,(up)&detour);for(unsigned i=14;i<sizeof(patch);i++)patch[i]=0x90;if(!VirtualProtect(p,sizeof(patch),0x40,&old)){VirtualFree(t,0,0x8000);return false;}memcpy(p,patch,sizeof(patch));DWORD tmp;VirtualProtect(p,sizeof(patch),old,&tmp);FlushInstructionCache(GetCurrentProcess(),p,sizeof(patch));return true;}
-static DWORD __stdcall worker(PTR){openlog();log("VIbrant 0.12.5 Public Beta - Emergency Lighting Enhancement by Proper - 1.0.2.1");config();processId=GetCurrentProcessId();lognum("color scheme: ",colorScheme);lognum("spread percent: ",spreadPercent);lognum("longitudinal spread percent: ",longitudinalSpreadPercent);lognum("base intensity percent: ",intensityPercent);lognum("blue intensity multiplier percent: ",blueIntensityPercent);lognum("range meters: ",rangeMeters);lognum("parked tracking range meters: ",parkedRange);lognum("lights only pattern: ",stage1Pattern);lognum("lights and siren pattern: ",stage2Pattern);
+static DWORD __stdcall worker(PTR){openlog();log("VIbrant 0.13.0 - Emergency Lighting Enhancement by Proper - 1.0.2.1");config();processId=GetCurrentProcessId();lognum("color scheme: ",colorScheme);lognum("spread percent: ",spreadPercent);lognum("longitudinal spread percent: ",longitudinalSpreadPercent);lognum("base intensity percent: ",intensityPercent);lognum("blue intensity multiplier percent: ",blueIntensityPercent);lognum("range meters: ",rangeMeters);lognum("parked tracking range meters: ",parkedRange);lognum("lights only pattern: ",stage1Pattern);lognum("lights and siren pattern: ",stage2Pattern);
  for(unsigned i=0;i<300&&!base;i++){base=findimage();if(!base)Sleep(200);}if(!base){log("unsupported or absent game image; inactive");return 0;}
  for(unsigned i=0;i<10;++i)if(!verify(natives[i])){log("native hash verification failed; inactive");return 0;}
- environmental=environmental&&intensityPercent!=0&&verify(natives[12])&&verify(natives[13])&&verify(natives[15])&&verify(natives[16]);log(environmental?"world light enabled; two exterior emitters per active color":"world light disabled by config or verification");
+ environmental=environmental&&intensityPercent!=0&&verify(natives[12])&&verify(natives[13])&&verify(natives[15])&&verify(natives[16]);log(environmental?"world light enabled; configurable exterior emitter detail":"world light disabled by config or verification");
  frameCounterAvailable=environmental&&verify(natives[10]);log(frameCounterAvailable?"verified game frame counter; duplicate lighting frames suppressed":"frame counter unavailable; original lighting cadence retained");
  parkedEngineEnabled=parkedEngineEnabled&&verify(natives[22])&&verify(natives[23]);log(parkedEngineEnabled?"parked engine retention enabled":"parked engine retention disabled");log(stages?"four-step siren cycle enabled":"siren cycle disabled");
  blipAvailable=!allowStickBlip&&verify(natives[18])&&verify(natives[19])&&verify(natives[20]);log(blipAvailable?"stick blip suppression enabled":"stock stick blip retained");
- aiEnabled=environmental&&aiEnabled&&aiLimit&&verify(natives[14]);log(aiEnabled?"AI supplemental lighting enabled; bounded scan; visual result unverified":"AI supplemental lighting disabled");lognum("AI max vehicles: ",aiLimit);lognum("AI tracking range meters: ",aiRange);aiFlagEnabled=aiEnabled&&aiFlagEnabled&&verify(natives[17]);log(aiFlagEnabled?"AI named factory flag fallback enabled":"AI flag fallback disabled");factoryEnabled=stages&&verify(natives[17])&&verify(natives[24])&&verify(natives[25]);log(factoryEnabled?"optional native pattern selection enabled":"native pattern selection disabled or signature mismatch");modeReadEnabled=factoryEnabled&&verifyModeReader();phaseProbeEnabled=modeReadEnabled&&phaseProbeConfigured;log(modeReadEnabled?"factory mode reader signature verified":"factory mode reader unavailable; no blind retries");log(phaseProbeEnabled?"optional read-only phase capture enabled":"phase capture disabled");lognum("factory lights only requested: ",factoryFirst);lognum("fixed pursuit pattern: ",pursuit_pattern);log("no factory color/intensity/range overrides or audio input patches; independent wash timing");lognum("End factory next enabled: ",keyFactory);lognum("Page Down factory previous enabled: ",keyPrevious);lognum("manual-siren pattern guard configured: ",patternGuardEnabled);lognum("effective red phase intensity percent: ",phase_intensity(intensityPercent,true,colorScheme,blueIntensityPercent));lognum("effective blue phase intensity percent: ",phase_intensity(intensityPercent,false,colorScheme,blueIntensityPercent));log("same-tick query cache; 500ms model geometry memo; 12ms active / 40ms idle cadence");
- probe=scanprobe();if(!probe){log("script context pattern missing or ambiguous; inactive");return 0;}PTR pinned=nullptr;if(!GetModuleHandleExA(5,(const char*)&worker,&pinned)){log("module pin failed; inactive");return 0;}started=GetTickCount64();if(!install()){log("script hook mismatch or conflict; inactive");return 0;}log("hook installed; use game's siren toggle");return 0;
+ aiEnabled=environmental&&aiEnabled&&aiLimit&&verify(natives[14]);log(aiEnabled?"AI supplemental lighting enabled; bounded scan; visual result unverified":"AI supplemental lighting disabled");lognum("AI max vehicles: ",aiLimit);lognum("AI tracking range meters: ",aiRange);lognum("AI single-emitter distance meters: ",aiLodDistance);lognum("player emitter count: ",playerEmitters);lognum("AI light range meters (0=player): ",aiLightRange);lognum("AI active scan ms: ",aiScanActive);lognum("AI idle scan ms: ",aiScanIdle);aiFlagEnabled=aiEnabled&&aiFlagEnabled&&verify(natives[17]);log(aiFlagEnabled?"AI named factory flag fallback enabled":"AI flag fallback disabled");factoryEnabled=stages&&verify(natives[17])&&verify(natives[24])&&verify(natives[25]);log(factoryEnabled?"optional native pattern selection enabled":"native pattern selection disabled or signature mismatch");modeReadEnabled=factoryEnabled&&verifyModeReader();phaseProbeEnabled=modeReadEnabled&&phaseProbeConfigured;log(modeReadEnabled?"factory mode reader signature verified":"factory mode reader unavailable; no blind retries");log(phaseProbeEnabled?"optional read-only phase capture enabled":"phase capture disabled");lognum("factory lights only requested: ",factoryFirst);lognum("fixed pursuit pattern: ",pursuit_pattern);log("no factory color/intensity/range overrides or audio input patches; independent wash timing");lognum("End factory next enabled: ",keyFactory);lognum("Page Down factory previous enabled: ",keyPrevious);lognum("manual-siren pattern guard configured: ",patternGuardEnabled);lognum("effective red phase intensity percent: ",phase_intensity(intensityPercent,true,colorScheme,blueIntensityPercent));lognum("effective blue phase intensity percent: ",phase_intensity(intensityPercent,false,colorScheme,blueIntensityPercent));log("same-tick query cache; 500ms model geometry memo; 12ms active / 40ms idle cadence");
+ probe=scanprobe();if(!probe){log("script context pattern missing or ambiguous; inactive");return 0;}PTR pinned=nullptr;if(!GetModuleHandleExA(5,(const char*)&worker,&pinned)){log("module pin failed; inactive");return 0;}if(patternSound&&!(factoryEnabled&&modeReadEnabled)){patternSound=false;log("pattern sound disabled; verified mode read unavailable");}if(!stages)modeSound=false;initTone();started=GetTickCount64();if(!install()){log("script hook mismatch or conflict; inactive");return 0;}log("hook installed; use game's siren toggle");return 0;
 }
 extern "C" BOOL __stdcall DllMain(PTR module,DWORD reason,PTR){if(reason==1){self=module;DisableThreadLibraryCalls(module);PTR t=CreateThread(nullptr,0,&worker,nullptr,0,nullptr);if(t)CloseHandle(t);}return 1;}
 

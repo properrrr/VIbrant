@@ -1,65 +1,80 @@
 VIbrant - Emergency Lighting Enhancement by Proper
 ==================================================
+Version 0.13.0 | Public release | Windows x64
 
-Logo: assets/VIbrant-logo.png
-
-v0.12.5 Public Beta | LarpCity / CNF & VODKA | Game build 1.0.2.1 | Windows x64
-
-An unofficial standalone emergency lighting enhancement with brighter, wider red and blue environmental illumination, native factory flash pattern selection and support for nearby AI emergency vehicles.
-
-Installation
-------------
-
-1. Download the latest VIbrant release.
-2. Extract VIbrant.dll and VIbrant.ini into your game's mods folder.
-3. Launch the game and enjoy!
-
+VIbrant enhances emergency scenes with brighter red and blue environmental
+lighting, native factory strobe patterns, and audible control feedback.
 No VISE or ViceHook dependency required.
 
-Close the game before replacing files, and avoid running competing siren-controller or script-hook mods unless compatibility is confirmed.
+INSTALLATION
+------------
+1. Download the release ZIP.
+2. Extract VIbrant.dll and VIbrant.ini into your game's mods folder.
+3. Launch the game and enjoy!
+Close the game before updating. Replace the old DLL and INI (back up custom
+settings). Only one version of VIbrant should be installed. To uninstall,
+close the game, remove the DLL and INI, then restart.
 
-Compatibility
--------------
-
-- LarpCity / CNF builds
-- VODKA builds
-- Xbox controller and keyboard support
-
-Designed for game build 1.0.2.1 and requires the supported game image. Compatibility with other versions may vary; VODKA compatibility has not been independently verified for every build.
-
-Controls
+FEATURES
 --------
+- Wide, bright environmental illumination on roads, buildings and nearby vehicles.
+- Native factory strobe pattern selection and remembered lights-only pattern.
+- Full pursuit lighting with siren audio.
+- Enhanced AI and parked emergency vehicle illumination.
+- Electronic confirmation sound for pattern and siren-mode changes.
+- Optimized single-emitter player lighting, distance-based AI lighting,
+  cached vehicle queries and batched logging.
+- Stock controller assignments retained; no new controller combinations.
 
-Stock siren toggle: Lights only -> pursuit (lights + siren) -> lights only -> off
-End: Next supported factory pattern in lights-only mode
-Page Down: Previous supported factory pattern in lights-only mode
-L3: Stock manual siren; optional experimental pattern protection
-
-No extra Xbox controller bindings, live environmental toggle or supplemental pattern hotkeys. Pattern preference is session-only; the INI sets the startup preference. Pursuit requests factory pattern 1 where supported. The return to lights-only requests the saved pattern with bounded readback checks.
-
-Configuration
--------------
-
-Default base intensity 800%, blue multiplier 104%, illumination range 38 m. Up to four nearby AI emergency vehicles are tracked within 100 m. Set IntensityPercent (maximum 1200) or reduce MaxAIVehicles for performance. AIEnabled=0 disables AI supplemental lighting. ProtectFromManualSiren=0 disables the experimental byte-checked manual-siren guard. LightsOnly=0 in [FactoryPatterns] leaves factory lights-only selection to the game. Restart after changes.
-
-Beta limitations
-----------------
-
-- Supplemental illumination is not yet synchronized to actual individual factory LED flashes.
-- Earlier development builds were tested on one system, including native pattern selection and AI illumination. The latest bounded pursuit-to-lights-only restoration fix still needs live-game verification. No broad compatibility or FPS guarantee.
-- Vehicle-specific patterns may differ or be unavailable; nearby AI vehicles may be missed. The manual-siren guard is an experimental shared-process code patch. Avoid competing siren controllers. If behavior is abnormal, close the game, disable the guard or remove the mod, then restart.
-- Optional timing research capture is disabled by default. Routine diagnostic logs remain available for bug reports.
-
-Feedback
+CONTROLS
 --------
+Stock siren toggle: Off -> Lights only -> Pursuit -> Lights only -> Off.
+END: Next supported factory pattern (lights only).
+PAGE DOWN: Previous supported factory pattern (lights only).
+The selected lights-only pattern is remembered for the session. Pursuit
+requests factory pattern 1 when supported; the saved pattern is requested
+again on return to lights only. Manual siren behavior is retained, with
+optional pattern protection. Confirmation sounds play on verified keyboard
+pattern changes and completed mode transitions, not manual blips.
 
-Include game/launcher build, mod version, reproduction steps, hardware, other installed mods, and VIbrant.log. Avoid posting private filesystem information or personal details.
+CONFIGURATION
+-------------
+Edit VIbrant.ini and restart the game.
+[Audio] PatternSound=1, ModeSound=1: set either to 0 to disable its tone.
+[Lighting] IntensityPercent=800 (max 1200), RangeMeters=38,
+AIEnabled=1, MaxAIVehicles=4, AIRangeMeters=80.
+[Performance] PlayerEmitters=1: optimized combined light source. Set 2 for
+the original split wash. AI uses a 32 m illumination radius and distance-
+based emitter count by default. Reduce AI vehicle count or radius if needed.
+An optional original-detail preset is in presets/VIbrant-Detail.ini.
+Copy it as VIbrant.ini if you prefer the earlier lighting layout.
 
-License and credits
+COMPATIBILITY AND KNOWN LIMITATIONS
+----------------------------------
+Designed for LarpCity / CNF and VODKA builds using the supported 1.0.2.1
+Windows x64 game image. Not all VODKA variants or other versions are verified.
+Avoid competing siren controllers and script hooks unless compatibility has
+been confirmed. Optional manual-siren protection patches a checked code
+branch; disable ProtectFromManualSiren in [FactoryPatterns] if necessary.
+Supplemental illumination is not yet synchronized to individual factory LED
+flashes. Custom air horns and replacement siren audio are not included.
+Vehicle patterns and AI detection can vary. FPS gains are not guaranteed.
+The public release uses an original generated electronic chirp, not the
+user-supplied test recording. This audio variant needs an in-game smoke test.
+Routine diagnostics go to VIbrant.log; experimental phase capture is off.
+
+FEEDBACK
+--------
+https://github.com/properrrr/VIbrant/issues
+Include the mod version, game/launcher build, hardware, other mods,
+reproduction steps and VIbrant.log (remove personal information).
+
+CREDITS AND LICENSE
 -------------------
-
-Proper - VIbrant project creator and maintainer.
-
-GPL-3.0; complete build source is included in source/. See LICENSE.txt, UPSTREAM.txt, VISE-LICENSE.txt, and VICENATIVEELS-LICENSE.txt for upstream notices and attribution. Thanks to keiranross (Lightbar), VISE contributors, and paulohenriquekavasouza (ViceNativeELS) for upstream research and code. See TECHNICAL-NOTES.txt for technical details and caveats.
-
-Unofficial fan mod; not affiliated with or endorsed by Rockstar Games or Take-Two. No game assets or game executable included.
+Proper - Creator and maintainer.
+Thanks to keiranross (Lightbar), VISE contributors, and
+paulohenriquekavasouza (ViceNativeELS) for upstream code and research.
+GPL-3.0. See LICENSE.txt, UPSTREAM.txt and the upstream license files.
+Complete build source included in source/. Original synthesized tone source
+is in source/generate_chirp.py. No third-party sound recordings included.
+Unofficial fan mod; not affiliated with Rockstar Games or Take-Two.

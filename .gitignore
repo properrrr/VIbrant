@@ -1,0 +1,9 @@
+*.obj
+*.o
+*.exe
+*.dll
+*.log
+*.pdb
+*.exp
+source/VIbrant.lib
+__pycache__/

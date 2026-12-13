@@ -10,6 +10,14 @@ int main(){
  q.begin();lit=false;assert(!q.get(a,2,read));assert(calls==5);
  assert(!q.get({},2,read));assert(calls==5);
  q.begin();for(unsigned i=1;i<=5;++i)q.get({i,99},2,read);assert(calls==10);
+ // Full cache falls back to uncached queries, never aliases stale entries.
+ TickQueries full;unsigned probes=0;auto value=[&]{++probes;return true;};
+ for(unsigned i=1;i<=16;++i)assert(full.get({i,10},1,value));
+ assert(full.used==16&&probes==16);
+ assert(full.get({17,10},1,value)&&full.get({17,10},1,value)&&probes==18);
+ full.invalidate({1,10});assert(full.get({1,10},1,value)&&probes==19);
+ assert(full.get({1,10},1,value)&&probes==19);
+ full.begin();assert(full.used==0);assert(full.get({1,10},1,value)&&probes==20);
  GeometryMemo g;Bounds out{};unsigned resolves=0;bool good=true;
  auto get=[&](Bounds& v){++resolves;v.lo={-1,-2,-.5f,0};v.hi={1,2,1.5f,0};return good;};
  assert(g.get(a,100,out,get));assert(g.get(a,599,out,get));assert(resolves==1);

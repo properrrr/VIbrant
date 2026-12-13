@@ -1,31 +1,57 @@
 <p align="center">
-  <img src="assets/VIbrant-logo.png" alt="VIbrant — red and blue emergency lighting" width="900">
+  <img src="assets/VIbrant-logo.png" alt="VIbrant emergency lighting" width="900">
 </p>
-
 <h1 align="center">VIbrant</h1>
 <p align="center"><strong>Emergency Lighting Enhancement by Proper</strong></p>
-<p align="center">v0.12.5 Public Beta · Windows x64 · Game build 1.0.2.1</p>
+<p align="center">v0.13.0 · Windows x64 · Game build 1.0.2.1</p>
+<p align="center"><a href="https://github.com/properrrr/VIbrant/releases"><strong>Download VIbrant</strong></a> · <a href="https://github.com/properrrr/VIbrant/issues">Report an issue</a></p>
 
-VIbrant is an unofficial standalone emergency lighting enhancement focused on brighter, wider red and blue environmental illumination. Bring emergency scenes to life with lighting on roads, buildings and nearby vehicles, alongside native factory flash-pattern selection.
+VIbrant brings emergency scenes to life with brighter, wider red and blue environmental illumination. Light up streets, buildings and surrounding vehicles with configurable lighting, native strobe selection and audible control feedback — without an additional script extender.
 
 ## Features
 
-- Enhanced red and blue environmental lighting with configurable brightness and range.
-- Native factory strobe pattern selection.
-- Full pursuit lighting and a remembered lights-only pattern.
-- Supplemental illumination for nearby AI emergency vehicles.
-- Parked cruiser lighting and engine retention.
-- Stock Xbox controller controls, with no additional controller combinations.
-- Optimized vehicle queries and bounded AI tracking.
-- No VISE or ViceHook dependency.
+- **Enhanced environmental lighting** — wide red and blue illumination with adjustable intensity and range.
+- **Native strobe control** — cycle supported factory patterns with End and Page Down.
+- **Pursuit mode & pattern memory** — full pursuit lighting with the siren active; return to your preferred lights-only pattern afterward.
+- **Audible feedback** — a short electronic confirmation tone for successful pattern changes and completed siren-mode transitions.
+- **AI & parked vehicle lighting** — enhanced emergency lighting for nearby AI cruisers and your parked cruiser.
+- **Performance optimized** — combined player light source, distance-based AI lighting, cached vehicle queries and batched logging.
+- **Standalone & controller friendly** — no VISE or ViceHook dependency and no extra Xbox controller combinations.
 
-## Download & installation
+## Installation
 
-1. Download the latest public beta ZIP from the **Releases** section of this repository (not the automatically generated source-code ZIP).
+1. Download the latest `VIbrant` release ZIP from [Releases](https://github.com/properrrr/VIbrant/releases).
 2. Extract `VIbrant.dll` and `VIbrant.ini` into your game's `mods` folder.
 3. Launch the game and enjoy!
 
-Close the game before updating or removing the mod. Avoid loading competing siren controllers or script hooks unless compatibility is confirmed.
+Close the game before updating. Replace the existing DLL and INI, backing up custom settings first. Do not install two versions at once. The automatically generated source-code ZIP is not the installable mod.
+
+## Controls
+
+| Input | Function |
+| --- | --- |
+| Stock siren toggle | Off → lights only → pursuit → lights only → off |
+| End | Next supported factory pattern (lights only) |
+| Page Down | Previous supported factory pattern (lights only) |
+
+The selected lights-only pattern is remembered during the session. The INI sets the initial preference. The stock manual siren is retained with optional pattern protection.
+
+## Configuration
+
+Edit `VIbrant.ini` and restart the game. Defaults prioritize performance.
+
+| Option | Default |
+| --- | --- |
+| Environmental intensity | 800% (configurable up to 1200%) |
+| Player illumination radius | 38 m |
+| Player emitters | 1 combined |
+| AI illumination radius | 32 m |
+| AI tracking range | 80 m |
+| Maximum nearby AI vehicles | 4 |
+| Pattern confirmation sound | Enabled |
+| Siren-mode confirmation sound | Enabled |
+
+Set `PatternSound=0` or `ModeSound=0` in `[Audio]` to disable the respective sound. For the earlier split-light layout, set `PlayerEmitters=2` or use the included original-detail preset. See [README.txt](README.txt) for further configuration details.
 
 ## Compatibility
 
@@ -33,37 +59,22 @@ Close the game before updating or removing the mod. Avoid loading competing sire
 - VODKA builds
 - Xbox controller and keyboard support
 
-Designed for the supported game image of build **1.0.2.1**. VODKA compatibility has not been independently verified across every build. Other game versions may not work.
+Designed for the supported game image of build **1.0.2.1**. Not every VODKA variant or other game version has been verified. Avoid competing siren controllers or script hooks unless compatibility is confirmed.
 
-## Controls
+## Release notes & development
 
-| Input | Function |
-| --- | --- |
-| Stock siren toggle | Lights only → pursuit → lights only → off |
-| End | Next supported factory pattern (lights only) |
-| Page Down | Previous supported factory pattern (lights only) |
-| L3 | Stock manual siren; optional experimental pattern protection |
-
-Pattern selection is session-only. The startup selection is configured in `VIbrant.ini`.
-
-## Configuration
-
-The default environmental intensity is 800%, with a 38 m illumination range. Up to four nearby AI emergency vehicles are tracked within 100 m. Adjust `IntensityPercent` (up to 1200) and `MaxAIVehicles` in `VIbrant.ini` to suit your system. Restart the game after editing settings.
-
-## Public beta notes
-
-Exact environmental synchronization with individual factory LEDs is not implemented yet. Earlier development builds were tested on one system; the latest bounded pursuit-to-lights-only pattern restoration fix still needs in-game verification. Vehicle-specific patterns and AI detection can vary, and FPS gains are not guaranteed. The optional manual-siren protection is experimental; set `ProtectFromManualSiren=0` and restart if it causes problems. The optional timing research capture is disabled by default.
+v0.13.0 consolidates the optimized lighting and the pattern/mode audio features. It uses an original generated confirmation tone rather than a third-party recording. Exact LED-to-environment synchronization and custom air horns are future work, not included features. Pattern restoration, vehicle-specific behavior, compatibility and FPS can vary; the public audio variant still needs live-game verification. Experimental phase capture is disabled by default. This remains a pre-1.0 community-tested release.
 
 ## Feedback
 
-Use **Issues** to report bugs or request features. Include your game/launcher build, mod version, steps to reproduce, hardware, other installed mods and `VIbrant.log` (remove private information before posting). See [README.txt](README.txt) for further usage notes and [TECHNICAL-NOTES.txt](TECHNICAL-NOTES.txt) for implementation details.
+Please use [Issues](https://github.com/properrrr/VIbrant/issues) for bug reports and suggestions. Include game/launcher build, mod version, hardware, other mods, steps to reproduce and `VIbrant.log` (remove private information before posting).
 
 ## Credits & license
 
 **Proper** — Project creator and maintainer.
 
-Thanks to [keiranross (Lightbar)](https://github.com/keiranross/lightbar), VISE contributors, and [paulohenriquekavasouza (ViceNativeELS)](https://github.com/paulohenriquekavasouza/vicenativeels) for upstream code and research.
+Thanks to [keiranross (Lightbar)](https://github.com/keiranross/lightbar), VISE contributors and [paulohenriquekavasouza (ViceNativeELS)](https://github.com/paulohenriquekavasouza/vicenativeels) for upstream research and code.
 
-VIbrant is licensed under [GPL-3.0](LICENSE.txt). See [UPSTREAM.txt](UPSTREAM.txt), [VISE-LICENSE.txt](VISE-LICENSE.txt) and [VICENATIVEELS-LICENSE.txt](VICENATIVEELS-LICENSE.txt) for attribution and upstream notices. Build source is in `source/`.
+VIbrant is licensed under [GPL-3.0](LICENSE.txt). See [UPSTREAM.txt](UPSTREAM.txt), [VISE-LICENSE.txt](VISE-LICENSE.txt) and [VICENATIVEELS-LICENSE.txt](VICENATIVEELS-LICENSE.txt). Complete build source is in `source/`; technical details are in [TECHNICAL-NOTES.txt](TECHNICAL-NOTES.txt).
 
-Unofficial fan mod. Not affiliated with or endorsed by Rockstar Games or Take-Two. No game executable or game assets included.
+Unofficial fan mod; not affiliated with or endorsed by Rockstar Games or Take-Two. No game executable or game assets included.
