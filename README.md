@@ -11,6 +11,13 @@
 
 VIbrant brings emergency scenes to life with enhanced red and blue environmental lighting, native emergency strobe control, authentic audible feedback and a realistic police-inspired siren controller. Designed for immersive patrol gameplay without an additional script extender.
 
+## Siren Controller Preview
+
+<p align="center">
+  <img src="assets/vibrant-siren-controller.webp" alt="VIbrant in-game siren controller in lights-only mode, pattern 1" width="318">
+</p>
+<p align="center"><em>Actual in-game HUD — lights-only mode with Pattern 1 selected.</em></p>
+
 ## What's new in v0.13.5
 
 Introducing the **VIbrant Siren Controller**, a compact equipment-inspired HUD in the bottom-right corner of the screen.
