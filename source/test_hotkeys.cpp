@@ -1,0 +1,4 @@
+#include "hotkeys.hpp"
+#include <cassert>
+#include <cstdio>
+int main(){static_assert(key_delete==0x2E&&key_end==0x23&&key_page_down==0x22,"navigation virtual keys");KeyEdges k;assert(!k.sample(true,1));assert(!k.sample(true,1));assert(!k.sample(true,0));assert(k.sample(true,1)==1);assert(!k.sample(true,1));assert(k.sample(true,3)==2);assert(!k.sample(false,0));assert(!k.sample(true,7));assert(!k.sample(true,0));assert(k.sample(true,4)==4);assert(!k.sample(true,4));assert(next_factory(0)==1&&next_factory(2)==3&&next_factory(4)==1);assert(next_wash(7)==1&&next_wash(1)==2&&next_wash(6)==7);Handle h{1,2};assert(hotkey_stage(h,1,false,true));assert(!hotkey_stage(h,2,false,true));assert(!hotkey_stage(h,0,false,true));assert(!hotkey_stage(h,2,true,true));assert(!hotkey_stage(h,1,false,false));assert(!hotkey_stage({},1,false,true));puts("PASS: rising edge, focus re-arm, no held repeat, stage guard, cycle wrap");}

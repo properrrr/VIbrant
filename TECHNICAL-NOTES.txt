@@ -1,0 +1,125 @@
+VIbrant 0.12.5 - Public Beta (technical notes)
+Emergency Lighting Enhancement by Proper
+Target: LarpCity Xbox Series 1.0.2.1, exact image/signature checked.
+Standalone, no ViceHook or VISE dependency.
+
+INSTALL: Close game. Remove ViceNativeELS.asi, any pre-rename DLL, and other VIbrant versions or
+research probes from mods. Do not load VISE/ViceHook-based controllers alongside
+this experimental build; competing hooks or siren changes can cause conflicts.
+Replace VIbrant.dll and VIbrant.ini in mods. Restart after config changes.
+Remove DLL and restart to uninstall. Keep UltraWash 800 as rollback.
+
+UNCHANGED: 800% base intensity, 38m range,
+125% longitudinal spread, stock L3 blip, four-step siren cycle, parked engine
+retention and optimized cache/cadence. AI limit 4, detection range 100m,
+scan 1000ms when idle/500ms when tracking, bounded 96 candidate array.
+Supplemental flash clocks remain independent of factory flash phase.
+
+NEW AI FALLBACK: On conventional siren-off, query the five named factory
+lighting states (native 67AB7A0838693A63). A positive flag qualifies a vehicle
+in both scan and draw paths, with 125ms memoization of fallback results.
+No AI light state or siren writes. Still requires police tag or emergency
+class, proximity, and presence in returned vehicle array. May miss some
+vehicles, or misclassify a persistent flag. Set [Lighting] AIFlagFallback=0
+if needed. Fallback faults disable fallback only, not ordinary AI detection.
+
+NEW FACTORY SELECTION: [FactoryPatterns] LightsOnly=2; fixed pursuit pattern 1.
+0 leaves the game-selected pattern unchanged; 1-4 requests a factory pattern.
+Pattern 5 omitted from selection because it overlaps 1 in upstream tests.
+After a confirmed stage settles for 250ms, check availability via native
+FC9D0AD97D30A03C, then request pattern with 23E82748BCEE97B8. Set the existing stage's mute state before pattern selection. Observe actual
+mode at 250/750/1500 ms after request; at most two bounded mismatch retries.
+Unavailable patterns are skipped; signature failure disables feature.
+The VISE availability native label differs from ViceNativeELS's interpretation;
+its actual use as pattern availability comes from ViceNativeELS source.
+An immediate active-group read is diagnostic, not proof of actual flash phase.
+If stage behavior changes, revert to v0.12.2 or disable the siren cycle with [Siren] ThreeStage=0 and restart.
+No factory intensity/color/range overrides or direct emergency-record writes.
+The new optional guard does patch one code branch (see below).
+
+TEST: Use stock controller to cycle lights only, lights + siren, lights only, off.
+Observe whether factory patterns differ, whether original controls still work,
+and whether nearby AI cruisers receive the wash. Test parked lights too.
+Send VIbrant.log after playing at least 30 seconds. New counters report AI
+flag fallback reads/hits/positive observations, pattern requests/unavailable
+and immediately observed group state. Positive observations are not unique cars.
+
+Windows x64 build and 14 offline helper tests verified. User confirmed factory
+pattern switching and AI wash in 0.12.1. The four-step cycle, fixed pursuit pattern and remembered lights-only selection
+still require live-game testing.
+Restart immediately if abnormal. See LICENSE.txt, VISE-LICENSE.txt,
+VICENATIVEELS-LICENSE.txt and UPSTREAM.txt.
+
+FACTORY-ONLY CONTROLS (0.12.2):
+End = next supported factory pattern (1-4); Page Down = previous supported
+factory pattern. Delete, F6, F7 and F8 have no VIbrant bindings. No live
+supplemental-light toggle or wash-pattern selection. INI settings still apply
+at startup. Hotkeys are foreground-only rising edges, not input consumption.
+One lights-only choice is retained for the session, across pursuit and off.
+Hotkeys are ignored during pursuit. Activate lights-only in the driven cruiser
+first. Unsupported patterns are skipped. No HUD, selection logged.
+
+MANUAL-SIREN PATTERN GUARD (experimental):
+ViceNativeELS documents a stock horn/manual-siren branch that forces pattern 1.
+Adapted from its MIT-licensed g_keepSiren patch in src/main.cpp. When a custom
+pattern 2-4 has been requested for the current confirmed active stage, this
+build checks original bytes 75 5F at RVA 0x038225D5, then substitutes 66 90.
+Restores the original bytes when leaving that stage/vehicle, switching to
+pattern 1, or disabling the feature. No horn or audio input patches; retains
+stock L3/manual tone behavior and siren-stage mute policy. This is a shared
+process code patch, not a per-vehicle memory field; it can affect the stock
+player routine until the next accepted script tick. A thread executing it
+concurrently is an inherent patching risk. Unexpected bytes are not overwritten.
+No claim that every L3 behavior is fixed. If abnormal, close/restart game with
+[FactoryPatterns] ProtectFromManualSiren=0 or roll back to 0.12.1. Do not run
+ViceNativeELS or other siren patches concurrently. Guard installation/restoration
+and write counts logged. No new hooking infrastructure.
+
+FLASH TIMING: This release retains independent supplemental flash clocks.
+The named factory group flags identify active patterns, not instantaneous
+individual red/blue pulses. Neither supplied ViceNativeELS nor examined VISE
+native declarations establish a phase reader. Exact synchronization is not
+implemented; do not infer it from matching pattern IDs.
+
+INTENSITY: cap raised to 1200% in the INI and phase-intensity calculation.
+Default remains 800% base with 104% blue multiplier (832% effective blue,
+previously capped at 800%). Try 1000 or 1200 in [Lighting] IntensityPercent
+and restart for a brighter comparison. Renderer may clamp/saturate values;
+actual visible brightness is unverified. Two emitters per active color remain.
+No actual factory flash-phase synchronization is claimed or implemented.
+
+PURSUIT MEMORY (0.12.3):
+Stock siren toggle: off -> lights only -> pursuit -> lights only -> off.
+The return stage requests the saved lights-only pattern after the engine
+restores the lights. Pursuit requests factory pattern 1 (normal full pattern,
+vehicle-specific availability). No manual pattern selection during pursuit.
+Selection is session-wide, not written to disk; INI supplies next startup
+preference. Leaving and reentering a cruiser starts a new cycle based on its
+current siren state. A failed light restoration falls back to off.
+Supplemental wash and AI behavior unchanged, and not phase-synchronized.
+
+VERIFIED RESTORE (0.12.4):
+Mute policy is set BEFORE the native pattern request; the saved preference is
+not changed during pursuit. Reads the actual selected mode using the previously
+captured entity resolver and C1C getter, both checked against exact code bytes,
+and the +0x60 mode bits documented by ViceNativeELS. Checks at 250/750/1500 ms
+from request; at most two extra requests on observed mismatches. Unknown reads
+do not trigger writes. Cancels on target, stage, selection or light state change.
+The final check logs mismatch without forcing another pattern. No perpetual
+pattern enforcement. Works only on the exact supported image and verified code.
+Actual in-game success is not yet confirmed.
+
+PHASE CAPTURE (optional research, disabled in supplied INI):
+The existing lighting component is sampled read-only once, in lights-only mode,
+for up to 120 samples at ~33 ms minimum spacing and a 5 second time bound.
+Initial component words and changes are logged; not proven live flash-phase data.
+No additional hooks, no writes to the component, no guessed phase synchronization.
+The normal independent wash stays active, including AI. Set [Diagnostics]
+PhaseCapture=0 to disable. For research, record a stationary cruiser with
+lights off at first, activate lights-only, wait 8-10 seconds without changing
+patterns, then cycle to pursuit and back. Send video and VIbrant.log.
+The capture is a candidate timing investigation, not a completed synchronization.
+
+PUBLIC BETA (0.12.5):
+Same restoration and lighting logic as 0.12.4, with phase capture off by default,
+a public beta version banner and release documentation. No new live-game verification.

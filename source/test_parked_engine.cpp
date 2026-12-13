@@ -1,0 +1,5 @@
+#include "parked.hpp"
+#include <cassert>
+#include <cstdio>
+struct Mock { bool alive=true,on=true,engine=true,driver=false,audio=false; unsigned sets=0,clears=0; bool exists(Handle){return alive;} bool lights(Handle){return on;} bool engineRunning(Handle){return engine;} bool occupied(Handle){return driver;} bool sound(Handle){return audio;} void keepEngine(Handle,bool b){if(b)++sets;else ++clears;} void log(const char*){} };
+int main(){Mock g;ParkedEngineKeep h;Handle a{1,2},b{3,4};h.tick(g,a,a,0,0,true);assert(!g.sets);h.tick(g,a,a,1,1,true);assert(g.sets==1);h.tick(g,{},a,1,600,true);assert(g.sets==1&&!g.clears);h.tick(g,a,a,2,700,true);assert(g.clears==1);g.engine=false;h.tick(g,a,a,1,800,true);assert(g.sets==1);g.engine=true;h.tick(g,a,a,1,1400,true);assert(g.sets==2);h.tick(g,{},b,1,1401,true);assert(g.clears==2);h.tick(g,a,a,1,1500,true);g.driver=true;h.tick(g,{},a,1,2100,true);assert(g.sets==3&&g.clears==3);g.driver=false;h.tick(g,a,a,1,2200,true);h.tick(g,a,a,1,2201,false);assert(g.sets==4&&g.clears==4);puts("PASS: retention, no forced start, release on stage/target/occupancy/disable");}

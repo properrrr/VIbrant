@@ -1,0 +1,5 @@
+#include "parked.hpp"
+#include <cassert>
+#include <cstdio>
+struct Mock {bool alive=true,on=true,near=true;unsigned checks=0;bool exists(Handle){return alive;}bool lights(Handle){return on;}bool nearby(Handle,unsigned){++checks;return near;}};
+int main(){Mock g;ParkedTarget p;Handle a{1,2},b{3,4};p.tick(g,a,10,80);assert(p.car==a&&g.checks==0);p.tick(g,{},20,80);assert(p.car==a&&g.checks==1);p.tick(g,{},200,80);assert(p.car==a&&g.checks==1);p.tick(g,a,220,80);assert(p.car==a);p.tick(g,b,230,80);assert(p.car==b);p.tick(g,{},240,80);assert(p.car==b);g.on=false;p.tick(g,{},740,80);assert(!p.car.valid());g.on=true;p.tick(g,a,750,80);g.near=false;p.tick(g,{},760,80);assert(!p.car.valid());g.near=true;p.tick(g,b,800,80);g.alive=false;p.tick(g,{},810,80);assert(!p.car.valid());g.alive=true;p.tick(g,a,820,0);p.tick(g,{},830,0);assert(!p.car.valid());assert(nearby_positions(0,0,0,80,0,0,80));assert(!nearby_positions(0,0,0,80,0,1,80));puts("PASS: parked tracking, reentry, replacement, light off, invalid entity, distance, disabled");}

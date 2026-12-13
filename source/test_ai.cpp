@@ -1,0 +1,4 @@
+#include "ai.hpp"
+#include <cassert>
+#include <cstdio>
+int main(){AITracker t;Handle a{1,1},b{2,2},c{3,3};Handle h[]={a,a,b,c};t.replace(h,4);assert(t.count==3&&t.cars[0].h==a&&t.cars[1].h==b&&t.cars[2].h==c);t.cars[1].clock.start=100;Handle swapped[]={b,c};t.replace(swapped,2);assert(t.cars[0].h==b&&t.cars[0].clock.start==100&&t.cars[1].h==c);assert(!AITracker::eligible(a,a,b));assert(!AITracker::eligible(b,a,b));assert(AITracker::eligible(c,a,b));assert(!AITracker::eligible({},a,b));t.replace(h,0);assert(!t.count);AISelection q;Handle d{4,4},e{5,5};assert(q.add(a,90,4));assert(q.add(b,20,4));assert(q.add(c,50,4));assert(q.add(d,30,4));assert(!q.add(b,10,4));assert(q.add(e,10,4));assert(q.count==4&&q.handles[0]==e&&q.handles[1]==b&&q.handles[2]==d&&q.handles[3]==c);assert(!q.add(a,100,4));puts("PASS: bounded AI tracker, de-duplication, player exclusion and phase retention");}
