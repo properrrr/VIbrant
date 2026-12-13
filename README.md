@@ -3,7 +3,7 @@
 </p>
 <h1 align="center">VIbrant</h1>
 <p align="center"><strong>Emergency Lighting Enhancement by Proper</strong></p>
-<p align="center">v0.13.5 · Windows x64 · Game build 1.0.2.1</p>
+<p align="center">v0.13.6 HUD hotfix · Windows x64 · Game build 1.0.2.1</p>
 <p align="center">
   <a href="https://github.com/properrrr/VIbrant/releases/latest"><strong>Download latest release</strong></a> ·
   <a href="https://github.com/properrrr/VIbrant/issues">Report an issue</a>
@@ -18,7 +18,17 @@ VIbrant brings emergency scenes to life with enhanced red and blue environmental
 </p>
 <p align="center"><em>Actual in-game HUD — lights-only mode with Pattern 1 selected.</em></p>
 
-## What's new in v0.13.5
+## v0.13.6 — HUD Visibility Hotfix
+
+- Improved synchronization between controller status and its heartbeat.
+- Added a 500 ms grace period for brief emergency-driver detection loss.
+- Increased the stale-status timeout to 3 seconds, with immediate hiding on a reported fault.
+- Reinforces the non-activating overlay's topmost position on mode changes and periodically.
+- Lighting, audio, controls and panel appearance are unchanged.
+
+The hotfix is compiled and unit-tested; live-game confirmation of the intermittent visibility fix is pending. Check [Releases](https://github.com/properrrr/VIbrant/releases) for the available downloadable version.
+
+## Siren Controller (introduced in v0.13.5)
 
 Introducing the **VIbrant Siren Controller**, a compact equipment-inspired HUD in the bottom-right corner of the screen.
 
@@ -44,7 +54,7 @@ Use **borderless or windowed mode** for HUD compatibility. The panel is a separa
 
 ## Installation
 
-1. Download **VIbrant-v0.13.5.zip** from [Releases](https://github.com/properrrr/VIbrant/releases/latest).
+1. Download the latest **VIbrant release ZIP** from [Releases](https://github.com/properrrr/VIbrant/releases/latest).
 2. Close the game and back up your existing mod settings if updating.
 3. Extract `VIbrant.dll` and `VIbrant.ini` into the game's `mods` folder.
 4. Launch the game and enjoy!
@@ -92,7 +102,7 @@ The controller has been tested in-game by the maintainer. Not all launcher varia
 
 ## Development
 
-VIbrant remains a pre-1.0 project. Planned areas of investigation include improved daytime lightbar emissive visibility, more accurate LED-to-environment synchronization and custom emergency audio. These are not included features of v0.13.5. Lighting behavior and performance may vary by vehicle, game build and hardware.
+VIbrant remains a pre-1.0 project. Planned areas of investigation include improved daytime lightbar emissive visibility, more accurate LED-to-environment synchronization and custom emergency audio. These are not included features of the v0.13.6 hotfix. Lighting behavior and performance may vary by vehicle, game build and hardware.
 
 ## Feedback
 
@@ -106,7 +116,7 @@ Thanks to [keiranross (Lightbar)](https://github.com/keiranross/lightbar), VISE 
 
 **Audio credit:** Original ST300 confirmation tone from [Luxart Vehicle Control](https://github.com/TrevorBarns/luxart-vehicle-control). Upstream credits: Lt. Caine, TrevorBarns and Faction. See the [audio notice](source/AUDIO-NOTICE.txt) for provenance and additional attribution.
 
-VIbrant is licensed under [GPL-3.0](LICENSE.txt). See [UPSTREAM.txt](UPSTREAM.txt), [VISE-LICENSE.txt](VISE-LICENSE.txt) and [VICENATIVEELS-LICENSE.txt](VICENATIVEELS-LICENSE.txt). The v0.13.5 release ZIP includes its corresponding source in Extras; the repository's main-branch source is pending synchronization with that release. Building the embedded audio requires Python 3 and FFmpeg.
+VIbrant is licensed under [GPL-3.0](LICENSE.txt). See [UPSTREAM.txt](UPSTREAM.txt), [VISE-LICENSE.txt](VISE-LICENSE.txt) and [VICENATIVEELS-LICENSE.txt](VICENATIVEELS-LICENSE.txt). The installable release packages include corresponding source in Extras; the repository's main-branch source is pending synchronization with the HUD updates. Building the embedded audio requires Python 3 and FFmpeg.
 
 Unofficial fan mod; not affiliated with or endorsed by Rockstar Games, Take-Two or any siren equipment manufacturer. No game executable or game assets included.
 
