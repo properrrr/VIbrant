@@ -3,7 +3,7 @@
 </p>
 <h1 align="center">VIbrant</h1>
 <p align="center"><strong>Emergency Lighting Enhancement by Proper</strong></p>
-<p align="center">v0.13.0 · Windows x64 · Game build 1.0.2.1</p>
+<p align="center">v0.13.1 · Windows x64 · Game build 1.0.2.1</p>
 <p align="center"><a href="https://github.com/properrrr/VIbrant/releases"><strong>Download VIbrant</strong></a> · <a href="https://github.com/properrrr/VIbrant/issues">Report an issue</a></p>
 
 VIbrant brings emergency scenes to life with brighter, wider red and blue environmental illumination. Light up streets, buildings and surrounding vehicles with configurable lighting, native strobe selection and audible control feedback — without an additional script extender.
@@ -63,7 +63,7 @@ Designed for the supported game image of build **1.0.2.1**. Not every VODKA vari
 
 ## Release notes & development
 
-v0.13.0 consolidates the optimized lighting and the pattern/mode audio features. It uses an original generated confirmation tone rather than a third-party recording. Exact LED-to-environment synchronization and custom air horns are future work, not included features. Pattern restoration, vehicle-specific behavior, compatibility and FPS can vary; the public audio variant still needs live-game verification. Experimental phase capture is disabled by default. This remains a pre-1.0 community-tested release.
+v0.13.1 restores the original ST300 confirmation tone from Luxart Vehicle Control for both factory-pattern selection and siren-mode transitions. Lighting and performance settings are unchanged. Exact LED-to-environment synchronization and custom air horns are future work, not included features. Pattern restoration, vehicle-specific behavior, compatibility and FPS can vary; the updated package still needs an in-game smoke test. Experimental phase capture is disabled by default. This remains a pre-1.0 community-tested release.
 
 ## Feedback
 
@@ -76,6 +76,8 @@ Please use [Issues](https://github.com/properrrr/VIbrant/issues) for bug reports
 Thanks to [keiranross (Lightbar)](https://github.com/keiranross/lightbar), VISE contributors and [paulohenriquekavasouza (ViceNativeELS)](https://github.com/paulohenriquekavasouza/vicenativeels) for upstream research and code.
 
 VIbrant is licensed under [GPL-3.0](LICENSE.txt). See [UPSTREAM.txt](UPSTREAM.txt), [VISE-LICENSE.txt](VISE-LICENSE.txt) and [VICENATIVEELS-LICENSE.txt](VICENATIVEELS-LICENSE.txt). Complete build source is in `source/`; technical details are in [TECHNICAL-NOTES.txt](TECHNICAL-NOTES.txt).
+
+**Audio credit:** ST300 confirmation tone from [Luxart Vehicle Control](https://github.com/TrevorBarns/luxart-vehicle-control) (GPL-3.0). Upstream credits: Lt. Caine, TrevorBarns and Faction. See [audio notice](source/AUDIO-NOTICE.txt). Building requires Python 3 and FFmpeg to generate the PCM header from the included original OGG.
 
 Unofficial fan mod; not affiliated with or endorsed by Rockstar Games or Take-Two. No game executable or game assets included.
 

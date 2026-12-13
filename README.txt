@@ -1,6 +1,6 @@
 VIbrant - Emergency Lighting Enhancement by Proper
 ==================================================
-Version 0.13.0 | Public release | Windows x64
+Version 0.13.1 | Public release | Windows x64
 
 VIbrant enhances emergency scenes with brighter red and blue environmental
 lighting, native factory strobe patterns, and audible control feedback.
@@ -59,8 +59,8 @@ branch; disable ProtectFromManualSiren in [FactoryPatterns] if necessary.
 Supplemental illumination is not yet synchronized to individual factory LED
 flashes. Custom air horns and replacement siren audio are not included.
 Vehicle patterns and AI detection can vary. FPS gains are not guaranteed.
-The public release uses an original generated electronic chirp, not the
-user-supplied test recording. This audio variant needs an in-game smoke test.
+The confirmation tone is the original ST300 sound from Luxart Vehicle Control.
+The original recording was tested in earlier development builds.
 Routine diagnostics go to VIbrant.log; experimental phase capture is off.
 
 FEEDBACK
@@ -75,6 +75,8 @@ Proper - Creator and maintainer.
 Thanks to keiranross (Lightbar), VISE contributors, and
 paulohenriquekavasouza (ViceNativeELS) for upstream code and research.
 GPL-3.0. See LICENSE.txt, UPSTREAM.txt and the upstream license files.
-Complete build source included in source/. Original synthesized tone source
-is in source/generate_chirp.py. No third-party sound recordings included.
+Complete build source included in source/. ST300 confirmation tone from
+Luxart Vehicle Control (GPL-3.0); upstream credits: Lt. Caine, TrevorBarns
+and Faction. See source/AUDIO-NOTICE.txt for the source and attribution.
+Building requires Python 3 and FFmpeg to convert source/On.ogg to PCM.
 Unofficial fan mod; not affiliated with Rockstar Games or Take-Two.

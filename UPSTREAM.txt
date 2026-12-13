@@ -19,3 +19,12 @@ Native wrapper RVAs cross-checked against VISE profiles/natives.1.0.2.1.json.
 0.12.2: horn/manual-siren pattern-1 branch guard adapted from ViceNativeELS
 src/main.cpp g_keepSiren, MIT, commit 4d23a3a20c39ba81899da1e66b95eb843675ebe1.
 See VICENATIVEELS-LICENSE.txt. No audio input patch borrowed.
+
+0.13.1: ST300 confirmation tone from Luxart Vehicle Control (GPL-3.0).
+Confirmation tone: ST300 On.ogg from Luxart Vehicle Control (GPL-3.0).
+Source: https://github.com/TrevorBarns/luxart-vehicle-control/blob/f48a92f35df5a9dbdecf0fac206972332a01fa63/UI/sounds/ST300/On.ogg
+Upstream credits: Lt. Caine, TrevorBarns and Faction (ELS Clicks).
+Original Git blob: 9313c758d931460ea6315107871bcb84acdc9019.
+The original uploaded file matches the upstream blob exactly. Included unmodified
+as source/On.ogg; generate_chirp.py converts it to mono 44.1 kHz PCM for playback
+without pitch, speed or gain effects. See LICENSE.txt and UPSTREAM.txt.

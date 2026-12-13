@@ -1,3 +1,8 @@
+VIbrant 0.13.1 - Original ST300 Audio Update
+- Restores the tested ST300 confirmation recording, without changes to lighting, inputs or event scheduling.
+- Source OGG matches the Luxart Vehicle Control upstream blob exactly; see source/AUDIO-NOTICE.txt.
+- Build generates the PCM header using Python 3 and FFmpeg.
+
 VIbrant 0.13.0 - Performance & Audio Update
 - Retains 0.12.7 rendering optimizations and the tested 0.12.10 mode/pattern event logic.
 - Confirmation audio uses an event-driven worker; no new controller hooks or per-frame audio polling.

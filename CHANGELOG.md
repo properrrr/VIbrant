@@ -1,3 +1,10 @@
+# VIbrant v0.13.1 — Audio Update
+
+- Restored the original Luxart ST300 confirmation tone for pattern and siren-mode changes.
+- Added original OGG source and upstream attribution.
+- Lighting, controls and performance settings unchanged.
+- No air horn or custom siren experiments included.
+
 # VIbrant v0.13.0 — Performance & Audio Update
 
 Emergency Lighting Enhancement by Proper

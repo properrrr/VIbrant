@@ -7,3 +7,4 @@
 *.exp
 source/VIbrant.lib
 __pycache__/
+source/chirp_wav.hpp
