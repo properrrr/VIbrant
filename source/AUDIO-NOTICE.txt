@@ -5,3 +5,13 @@ Original Git blob: 9313c758d931460ea6315107871bcb84acdc9019.
 The original uploaded file matches the upstream blob exactly. Included unmodified
 as source/On.ogg; generate_chirp.py converts it to mono 44.1 kHz PCM for playback
 without pitch, speed or gain effects. See LICENSE.txt and UPSTREAM.txt.
+
+Verified provenance (December 13, 2026): user-supplied archive
+Luxart.Vehicle.Control.v3.2.9-Rev2.zip, lvc/UI/sounds/ST300/On.ogg.
+The archive's ST300/Off.ogg is also byte-identical. SHA-256:
+49b6d691c7b908b0f4489c51392089816a1c41955e2a957349a52d88af3ecc7b
+Official release: https://github.com/TrevorBarns/luxart-vehicle-control/releases/tag/3.2.9
+Faction's ELS Clicks project also credits ShotsFired932 for sound contributions:
+https://forum.cfx.re/t/release-luxart-vehicle-control-els-clicks/921644
+The specific recording's individual author is not separately identified; the
+upstream project is GPL-3.0. No separate asset-specific license was found.
