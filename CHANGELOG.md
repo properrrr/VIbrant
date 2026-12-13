@@ -1,3 +1,19 @@
+# VIbrant v0.13.6 — HUD Visibility Hotfix
+
+- Atomically publish HUD state and heartbeat to prevent inconsistent reads.
+- Keep last valid display for up to 500 ms after brief driver detection loss.
+- Allow up to 3 seconds for an accepted hook update, with immediate hide on reported fault.
+- Reassert click-through topmost position on changes and every 500 ms.
+- No lighting, sound, control or appearance changes.
+- Unit-tested; live-game validation pending.
+
+# VIbrant v0.13.5 — Siren Controller Update
+
+- Realistic compact 320 x 124 siren-controller HUD with mode and pattern status.
+- Mechanical slider, illuminated mode indicators and backlit pattern key hints.
+- Original equipment-inspired VIbrant branding; configurable visibility and auto-hide.
+- Cleaner release ZIP with source and license files in Extras.
+
 # VIbrant v0.13.1 — Audio Update
 
 - Restored the original Luxart ST300 confirmation tone for pattern and siren-mode changes.
