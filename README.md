@@ -78,3 +78,7 @@ Thanks to [keiranross (Lightbar)](https://github.com/keiranross/lightbar), VISE 
 VIbrant is licensed under [GPL-3.0](LICENSE.txt). See [UPSTREAM.txt](UPSTREAM.txt), [VISE-LICENSE.txt](VISE-LICENSE.txt) and [VICENATIVEELS-LICENSE.txt](VICENATIVEELS-LICENSE.txt). Complete build source is in `source/`; technical details are in [TECHNICAL-NOTES.txt](TECHNICAL-NOTES.txt).
 
 Unofficial fan mod; not affiliated with or endorsed by Rockstar Games or Take-Two. No game executable or game assets included.
+
+## PortWatch verification
+
+portwatch-verify-8m9ss7mkicoe
