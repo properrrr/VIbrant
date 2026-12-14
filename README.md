@@ -3,7 +3,7 @@
 </p>
 <h1 align="center">VIbrant</h1>
 <p align="center"><strong>Emergency Lighting Enhancement by Proper</strong></p>
-<p align="center">v0.13.6 HUD hotfix · Windows x64 · Game build 1.0.2.1</p>
+<p align="center">Windows x64 · Game build 1.0.2.1</p>
 <p align="center">
   <a href="https://github.com/properrrr/VIbrant/releases/latest"><strong>Download latest release</strong></a> ·
   <a href="https://github.com/properrrr/VIbrant/issues">Report an issue</a>
@@ -18,15 +18,15 @@ VIbrant brings emergency scenes to life with enhanced red and blue environmental
 </p>
 <p align="center"><em>Actual in-game HUD — lights-only mode with Pattern 1 selected.</em></p>
 
-## v0.13.6 — HUD Visibility Hotfix
+## v0.13.7 — Responsive Controller & Vehicle Detection
 
-- Improved synchronization between controller status and its heartbeat.
-- Added a 500 ms grace period for brief emergency-driver detection loss.
-- Increased the stale-status timeout to 3 seconds, with immediate hiding on a reported fault.
-- Reinforces the non-activating overlay's topmost position on mode changes and periodically.
-- Lighting, audio, controls and panel appearance are unchanged.
+- Manual END / PAGE DOWN pattern requests no longer wait for the former 250 ms settling delay.
+- Faster 12 ms keyboard polling and immediate initial pattern confirmation checks.
+- More responsive 16 ms active HUD refresh and improved recovery of hidden overlays.
+- Faster player emergency-vehicle reclassification, including vehicles entered from NPCs.
+- Preserves the v0.13.6 HUD stability fixes, original ST300 audio, lighting settings and controller appearance.
 
-The hotfix is compiled and unit-tested; live-game confirmation of the intermittent visibility fix is pending. Check [Releases](https://github.com/properrrr/VIbrant/releases) for the available downloadable version.
+All 19 offline test programs passed. The maintainer reports improved in-game behavior in VODKA. Actual response time depends on the game engine; other builds remain unverified. See [Releases](https://github.com/properrrr/VIbrant/releases) for the currently published download.
 
 ## Siren Controller (introduced in v0.13.5)
 
@@ -102,7 +102,7 @@ The controller has been tested in-game by the maintainer. Not all launcher varia
 
 ## Development
 
-VIbrant remains a pre-1.0 project. Planned areas of investigation include improved daytime lightbar emissive visibility, more accurate LED-to-environment synchronization and custom emergency audio. These are not included features of the v0.13.6 hotfix. Lighting behavior and performance may vary by vehicle, game build and hardware.
+VIbrant remains a pre-1.0 project. Planned areas of investigation include improved daytime lightbar emissive visibility, more accurate LED-to-environment synchronization and custom emergency audio. These are not included features of v0.13.7. Lighting behavior and performance may vary by vehicle, game build and hardware.
 
 ## Feedback
 
