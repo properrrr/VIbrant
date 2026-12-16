@@ -21,7 +21,7 @@ VIbrant brings emergency scenes to life with customizable emergency flash patter
 **Inspired by real-world emergency lighting. Built for Vice City. Controlled by you.**
 
 > [!IMPORTANT]
-> **VISE is the supported installation method going forward.** Starting with v0.14.1 (RP69), VIbrant requires VISE. The old standalone script hook could receive too few valid game updates, leading to extremely slow strobes, disappearing controller HUD indicators and intermittent environmental lighting on some installations. VIbrant now uses VISE’s script-tick and native-call interfaces for more reliable engine access and consistent pattern timing across systems. This is a native integration, not simply an optional add-on. The VISE integration has been tested on two VODKA installations. The upcoming v0.14.2 (RP75) update adds Lowline livery recovery and improved Alt-Tab handling.
+> **VISE is the supported installation method going forward.** Starting with v0.14.1 (RP69), VIbrant requires VISE. The old standalone script hook could receive too few valid game updates, leading to extremely slow strobes, disappearing controller HUD indicators and intermittent environmental lighting on some installations. VIbrant now uses VISE’s script-tick and native-call interfaces for more reliable engine access and consistent pattern timing across systems. This is a native integration, not simply an optional add-on. The VISE integration has been tested on two VODKA installations. The v0.14.2 update adds Lowline livery recovery and improved Alt-Tab handling; v0.14.3 introduces experimental auxiliary lighting synchronization.
 >
 > The old standalone v0.14.0 remains withdrawn. VISE is required for v0.14.1 and newer, but not for the v0.13.7 standalone edition. Do not combine the legacy DLL with the new ASI.
 
@@ -35,7 +35,16 @@ VIbrant brings emergency scenes to life with customizable emergency flash patter
 > [!TIP]
 > **Prefer the original in-game patterns? No VISE needed!** [Download VIbrant v0.13.7](https://github.com/properrrr/VIbrant/releases/tag/v0.13.7) and simply extract `VIbrant.dll` and `VIbrant.ini` into your game's `mods` folder. This standalone edition keeps the factory flash patterns while providing VIbrant's lighting enhancements and siren controller. Use the installable release ZIP, not the source-code archive. This is an older release and does not include the new custom patterns or subsequent fixes.
 
-## 🚨 v0.14.2 — Livery & Stability Update (RP75)
+## 🚨 v0.14.3 — Deck Light Sync (RP78)
+
+- **Rear deck synchronization** — rear deck emergency lights follow custom lightbar patterns, confirmed in-game on the Stanier.
+- **Auxiliary lighting integration** — front visor lights currently flash together; independent left/right control remains in development.
+- Retains custom DVI patterns, siren controller HUD, Xbox controls and experimental stolen cruiser support.
+- The full installable ZIP includes both `plugins/VIbrant.asi` and `plugins/VIbrant.ini`.
+
+[Check GitHub Releases for v0.14.3](https://github.com/properrrr/VIbrant/releases). Other vehicle auxiliary configurations require further testing. The tested RP78 binary is unchanged and reports `0.14.2-rp78-vise` internally.
+
+## v0.14.2 — Livery & Stability Update (RP75)
 
 **Release package prepared; check [GitHub Releases](https://github.com/properrrr/VIbrant/releases) for availability.**
 
@@ -108,7 +117,7 @@ The alternate Lowline configuration supports W Split, W Double, W Comet, FS Doub
 - **Parked vehicle lighting and optional AI illumination** — supplemental AI lighting is off by default to prioritize FPS.
 - **VISE integration** — VISE is required from v0.14.1 onward; v0.13.7 remains available as a standalone option for factory patterns.
 
-Native DVI fade illumination uses an optional estimated synchronization setting, disabled by default. Full visor/rear deck synchronization and synchronization between separate vehicles are planned, not included features.
+Native DVI fade illumination uses an optional estimated synchronization setting, disabled by default. Rear deck synchronization is introduced in v0.14.3. Independent front visor synchronization and synchronization between separate vehicles remain planned.
 
 ## 📦 Installation — VISE (new builds)
 
@@ -172,7 +181,7 @@ Avoid competing siren controllers or script hooks unless compatibility is confir
 ## 🚧 What's Next?
 
 - [ ] **Front windshield visor synchronization** — integrate visor lights into the selected custom pattern.
-- [ ] **Rear deck synchronization** — coordinate rear deck lights with the lightbar and visor.
+- [x] **Rear deck synchronization** — introduced in v0.14.3; confirmed on Stanier.
 - [ ] **Custom sirens** — introduce customizable emergency siren tones inspired by real-world systems.
 - [ ] **Multi-vehicle synchronization** — coordinate flash patterns across separate emergency vehicles.
 - [ ] **Expanded vehicle support** — bring custom patterns to more emergency vehicles.
@@ -180,7 +189,7 @@ Avoid competing siren controllers or script hooks unless compatibility is confir
 - [ ] **Improved DVI lighting** — refine fade transitions and environmental synchronization.
 - [ ] **Continued FPS optimization** — improve realism while minimizing performance impact.
 
-These are planned areas of development, not features included in v0.14.2. VIbrant remains a pre-1.0 project. More bug fixes and supported vehicles are actively being worked on.
+Unchecked items are planned areas of development, not features included in v0.14.3. VIbrant remains a pre-1.0 project. More bug fixes and supported vehicles are actively being worked on.
 
 ## Feedback
 
