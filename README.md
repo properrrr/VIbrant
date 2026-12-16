@@ -3,110 +3,140 @@
 </p>
 <h1 align="center">VIbrant</h1>
 <p align="center"><strong>Emergency Lighting Enhancement by Proper</strong></p>
+<p align="center">Your lights. Your pattern. Your control.</p>
+<p align="center">
+  <a href="https://github.com/properrrr/VIbrant/releases/latest"><img src="https://img.shields.io/github/v/release/properrrr/VIbrant?label=Latest%20release" alt="Latest release"></a>
+  <a href="https://github.com/properrrr/VIbrant/releases"><img src="https://img.shields.io/github/downloads/properrrr/VIbrant/total?label=Downloads" alt="Total downloads"></a>
+  <a href="https://github.com/properrrr/VIbrant/stargazers"><img src="https://img.shields.io/github/stars/properrrr/VIbrant?label=Stars" alt="GitHub stars"></a>
+  <a href="LICENSE.txt"><img src="https://img.shields.io/badge/License-GPL--3.0-blue" alt="GPL-3.0 license"></a>
+</p>
 <p align="center">Windows x64 · Game build 1.0.2.1</p>
 <p align="center">
   <a href="https://github.com/properrrr/VIbrant/releases/latest"><strong>Download latest release</strong></a> ·
   <a href="https://github.com/properrrr/VIbrant/issues">Report an issue</a>
 </p>
 
-VIbrant brings emergency scenes to life with enhanced red and blue environmental lighting, native emergency strobe control, authentic audible feedback and a realistic police-inspired siren controller. Designed for immersive patrol gameplay without an additional script extender.
+VIbrant brings emergency scenes to life with customizable emergency flash patterns, synchronized red and blue environmental lighting, authentic audible feedback and a police-inspired siren controller. Designed for immersive patrol gameplay without an additional script extender.
+
+**Inspired by real-world emergency lighting. Built for Vice City. Controlled by you.**
+
+## 🚨 v0.14.0 — Pattern Control Is Here!
+
+VIbrant is no longer limited to factory flash patterns. Take control of your emergency lighting in real time using your keyboard or Xbox controller.
+
+- **15 custom flash patterns** — including sequences inspired by Whelen Engineering and Federal Signal.
+- **DVI Ultra, Ultra 12 and DVI Sync** — smooth native fades and deliberate inner/outer hard-flash alternation.
+- **Xbox pattern control** — cycle through patterns without reaching for your keyboard.
+- **Synchronized environmental lighting** — red and blue world illumination follows the active hard-flash pattern, including dark intervals.
+- **Expanded vehicle compatibility** — custom patterns tested on three police variants.
+- **Performance improvements** — reduced background processing, optimized native DVI updates and configurable lighting detail.
+
+[Read the full v0.14.0 release notes](https://github.com/properrrr/VIbrant/releases/tag/v0.14.0)
+
+## 🎮 Controls
+
+With custom emergency lighting active, hold RB for approximately 350 ms, then press the corresponding D-pad direction.
+
+| Input | Action |
+| --- | --- |
+| **RB + D-pad Right →** | Next custom pattern |
+| **RB + D-pad Down ↓** | Previous custom pattern |
+| **END** | Next pattern |
+| **PAGE DOWN** | Previous pattern |
+| Stock siren toggle | Off → Lights only → Pursuit → Lights only → Off |
+
+Controller shortcuts read inputs without replacing the game's bindings; overlapping game actions may still occur. Custom pattern selection requires a compatible vehicle and the appropriate active lighting mode.
 
 ## Siren Controller Preview
 
 <p align="center">
   <img src="assets/vibrant-siren-controller.webp" alt="VIbrant in-game siren controller in lights-only mode, pattern 1" width="318">
 </p>
-<p align="center"><em>Actual in-game HUD — lights-only mode with Pattern 1 selected.</em></p>
+<p align="center"><em>Actual in-game HUD — lights-only mode with Pattern 1 selected (earlier version preview).</em></p>
 
-## v0.13.7 — Responsive Controller & Vehicle Detection
+The compact, equipment-inspired HUD includes a three-position slider, illuminated OFF / LIGHTS / PURSUIT indicators, a live pattern display and audible pattern confirmation. Visibility and auto-hide are configurable. Use **borderless or windowed mode** for HUD compatibility; the panel is a separate click-through overlay.
 
-- Manual END / PAGE DOWN pattern requests no longer wait for the former 250 ms settling delay.
-- Faster 12 ms keyboard polling and immediate initial pattern confirmation checks.
-- More responsive 16 ms active HUD refresh and improved recovery of hidden overlays.
-- Faster player emergency-vehicle reclassification, including vehicles entered from NPCs.
-- Preserves the v0.13.6 HUD stability fixes, original ST300 audio, lighting settings and controller appearance.
+## 🚔 Tested Police Vehicles
 
-All 19 offline test programs passed. The maintainer reports improved in-game behavior in VODKA. Actual response time depends on the game engine; other builds remain unverified. See [Releases](https://github.com/properrrr/VIbrant/releases) for the currently published download.
+| Vehicle | Custom patterns |
+| --- | --- |
+| Buffalo | ✅ Tested |
+| Coquette | ✅ Tested |
+| Stainer (Crown Victoria-style cruiser) | ✅ Tested |
 
-## Siren Controller (introduced in v0.13.5)
-
-Introducing the **VIbrant Siren Controller**, a compact equipment-inspired HUD in the bottom-right corner of the screen.
-
-- Realistic three-position mechanical slider with illuminated OFF, LIGHTS and PURSUIT indicators.
-- Live strobe pattern display and backlit END / PAGE DOWN key indicators.
-- Automatic visibility when driving emergency vehicles.
-- Configurable HUD visibility and auto-hide timer.
-- Cleaner release package with only the essential installation files at the top level.
-
-Use **borderless or windowed mode** for HUD compatibility. The panel is a separate click-through status overlay; continue using the normal game controls.
-
-[View v0.13.5 release notes](https://github.com/properrrr/VIbrant/releases/tag/v0.13.5)
+> [!IMPORTANT]
+> These are the only three police variants tested with v0.14.0 custom pattern control. Other vehicles may retain factory patterns. Pattern availability varies by lighting equipment.
 
 ## Features
 
-- **Enhanced environmental lighting** — wider red and blue illumination on roads, buildings and nearby vehicles, with adjustable intensity and range.
-- **Native strobe selection** — cycle supported factory patterns without replacing their original flash sequences.
-- **Pursuit mode and pattern memory** — return to your preferred lights-only pattern after pursuit.
-- **Authentic audio feedback** — original ST300 confirmation tone for successful pattern changes and siren-mode transitions.
-- **AI and parked vehicle lighting** — enhanced illumination for nearby AI cruisers and your parked emergency vehicle.
-- **Performance optimized** — combined player light source, distance-based AI lighting, cached vehicle queries and batched logging.
-- **Standalone and controller friendly** — no VISE or ViceHook dependency, and no additional Xbox controller combinations.
+- **Custom emergency lighting** — aggressive pursuit strobes, slower warning sequences, Crossfire, Amber Sweep (where equipped), and DVI-inspired patterns.
+- **Enhanced environmental lighting** — adjustable intensity, range and spread on roads, buildings and surrounding objects.
+- **Pursuit mode and pattern memory** — retain normal game siren controls and session pattern preferences.
+- **Authentic audio feedback** — ST300 confirmation tone for supported pattern and mode changes.
+- **Parked vehicle lighting and optional AI illumination** — supplemental AI lighting is off by default to prioritize FPS.
+- **Standalone installation** — no VISE or ViceHook dependency.
 
-## Installation
+Native DVI fade illumination uses an optional estimated synchronization setting, disabled by default. Full visor/rear deck synchronization and synchronization between separate vehicles are planned, not included features.
 
-1. Download the latest **VIbrant release ZIP** from [Releases](https://github.com/properrrr/VIbrant/releases/latest).
+## 📦 Installation
+
+1. Download **VIbrant-v0.14.0.zip** from [Releases](https://github.com/properrrr/VIbrant/releases/latest).
 2. Close the game and back up your existing mod settings if updating.
-3. Extract `VIbrant.dll` and `VIbrant.ini` into the game's `mods` folder.
-4. Launch the game and enjoy!
+3. Extract `VIbrant.dll` and `VIbrant.ini` into the game's `mods` folder, replacing previous versions.
+4. Launch the game, enter a supported police vehicle and activate your emergency lights.
 
-The release ZIP also contains `README.txt` and an `Extras` folder for source code, licenses, credits, presets and other development files. You do not need to copy Extras into the mods folder.
+> [!NOTE]
+> Use the updated INI included with the release. Only install one version at a time. The automatically generated GitHub source-code ZIP is not the installable mod.
 
-Only install one version at a time. The automatically generated GitHub source-code ZIP is not the installable mod.
-
-## Controls
-
-| Input | Action |
-| --- | --- |
-| Stock siren toggle | Off → Lights only → Pursuit → Lights only → Off |
-| END | Next supported factory pattern (lights-only mode) |
-| PAGE DOWN | Previous supported factory pattern (lights-only mode) |
-
-Your selected lights-only pattern is remembered during the session. The INI sets the initial preference. Stock manual siren behavior is retained with optional pattern protection.
+The release includes `README.md` and an `Extras` folder with corresponding source and licensing materials. Players only need the DLL and INI in the mods folder.
 
 ## Configuration
 
-Edit `VIbrant.ini` with the game closed. The default settings prioritize performance.
+Edit `VIbrant.ini` with the game closed. The included release INI documents available settings. The defaults prioritize performance.
 
 | Option | Default |
 | --- | --- |
-| Environmental intensity | 800% (adjustable up to 1200%) |
+| Environmental intensity | 800% |
 | Player illumination radius | 38 m |
-| Player emitters | 1 combined |
+| Player emitters | 1 (combined setting) |
 | AI illumination radius | 32 m |
 | AI tracking range | 80 m |
 | Maximum nearby AI vehicles | 4 |
+| Supplemental AI lighting | Disabled |
+| Estimated native DVI fade illumination | Disabled |
 | Pattern confirmation sound | Enabled |
 | Siren-mode confirmation sound | Enabled |
 
-HUD visibility and auto-hide can be configured in the release INI. Set `PatternSound=0` or `ModeSound=0` in `[Audio]` to disable the respective tone. For the earlier split-light layout, set `PlayerEmitters=2` or use the original-detail preset included in Extras.
+HUD visibility and auto-hide can be configured in the release INI. Set `PatternSound=0` or `ModeSound=0` in `[Audio]` to disable the respective tone. Actual lighting calls and performance depend on the selected pattern, settings and game engine.
 
 ## Compatibility
 
-- VODKA
-- LarpCity / CNF
-- Windows x64, supported game image **1.0.2.1**
-- Xbox controller and keyboard
-- Borderless or windowed mode for the siren controller HUD
+- Windows x64, supported game image **1.0.2.1**.
+- v0.14.0 custom pattern testing was performed in **VODKA** by the maintainer.
+- LarpCity / CNF was listed for earlier releases; v0.14.0 custom pattern compatibility there is not verified.
+- Xbox controller and keyboard.
+- Borderless or windowed mode for the HUD.
 
-The controller has been tested in-game by the maintainer. Not all launcher variants or other game builds have been verified. Avoid competing siren controllers or script hooks unless compatibility is confirmed.
+Avoid competing siren controllers or script hooks unless compatibility is confirmed. Performance varies by hardware, settings and other mods.
 
-## Development
+## 🚧 What's Next?
 
-VIbrant remains a pre-1.0 project. Planned areas of investigation include improved daytime lightbar emissive visibility, more accurate LED-to-environment synchronization and custom emergency audio. These are not included features of v0.13.7. Lighting behavior and performance may vary by vehicle, game build and hardware.
+- [ ] **Front windshield visor synchronization** — integrate visor lights into the selected custom pattern.
+- [ ] **Rear deck synchronization** — coordinate rear deck lights with the lightbar and visor.
+- [ ] **Custom sirens** — introduce customizable emergency siren tones inspired by real-world systems.
+- [ ] **Multi-vehicle synchronization** — coordinate flash patterns across separate emergency vehicles.
+- [ ] **Expanded vehicle support** — bring custom patterns to more emergency vehicles.
+- [ ] **Additional flash patterns** — expand Whelen and Federal Signal-inspired sequences.
+- [ ] **Improved DVI lighting** — refine fade transitions and environmental synchronization.
+- [ ] **Continued FPS optimization** — improve realism while minimizing performance impact.
+
+These are planned areas of development, not features included in v0.14.0. VIbrant remains a pre-1.0 project.
 
 ## Feedback
 
-Report bugs and suggestions through [GitHub Issues](https://github.com/properrrr/VIbrant/issues). Include your VIbrant version, game/launcher build, hardware, other mods, reproduction steps and `VIbrant.log` (remove private information before posting).
+Share your clips, favorite patterns and feature requests! Report bugs and suggestions through [GitHub Issues](https://github.com/properrrr/VIbrant/issues). Include your VIbrant version, game/launcher build, hardware, other mods, reproduction steps and `VIbrant.log` (remove private information before posting).
+
+If you enjoy VIbrant, consider giving the repository a ⭐.
 
 ## Credits & license
 
@@ -118,7 +148,9 @@ Thanks to [keiranross (Lightbar)](https://github.com/keiranross/lightbar), VISE 
 
 VIbrant is licensed under [GPL-3.0](LICENSE.txt). See [UPSTREAM.txt](UPSTREAM.txt), [VISE-LICENSE.txt](VISE-LICENSE.txt) and [VICENATIVEELS-LICENSE.txt](VICENATIVEELS-LICENSE.txt). The installable release packages include corresponding source in Extras; the repository's main-branch source is pending synchronization with the HUD updates. Building the embedded audio requires Python 3 and FFmpeg.
 
-Unofficial fan mod; not affiliated with or endorsed by Rockstar Games, Take-Two or any siren equipment manufacturer. No game executable or game assets included.
+Unofficial fan mod; not affiliated with or endorsed by Rockstar Games, Take-Two, Whelen Engineering, Federal Signal or any siren equipment manufacturer. Pattern names and sequences are inspired by real-world equipment, not official manufacturer presets. No game executable or game assets included.
+
+**Light up Vice City your way.**
 
 ## PortWatch verification
 
