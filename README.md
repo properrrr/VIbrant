@@ -112,6 +112,11 @@ Native DVI fade illumination uses an optional estimated synchronization setting,
 
 ## 📦 Installation — VISE (new builds)
 
+> [!WARNING]
+> **Using Kerosene with VODKA? Keep VISE’s `xinput1_4.dll` beside `vodka.exe`.** If a Kerosene install or update asks to replace that file, skip the replacement. Overwriting VISE’s loader can prevent VIbrant from starting.
+>
+> If the siren controller disappears and `plugins/VIbrant.log` stops updating after a Kerosene update, close the game, reinstall VISE through the VODKA Launcher, then relaunch. This restored VIbrant on our test setup with Kerosene still working.
+
 **Requirements:** Windows x64, supported game build 1.0.2.1, and [VISE](https://github.com/letilav0/VISE/releases) (tested SDK target v0.6.0 / host ABI 1.7).
 
 1. Close the game completely.
