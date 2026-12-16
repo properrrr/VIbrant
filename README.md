@@ -21,7 +21,7 @@ VIbrant brings emergency scenes to life with customizable emergency flash patter
 **Inspired by real-world emergency lighting. Built for Vice City. Controlled by you.**
 
 > [!IMPORTANT]
-> **VISE is the supported installation method going forward.** Starting with v0.14.1 (RP69), VIbrant requires VISE. The old standalone script hook could receive too few valid game updates, leading to extremely slow strobes, disappearing controller HUD indicators and intermittent environmental lighting on some installations. VIbrant now uses VISE’s script-tick and native-call interfaces for more reliable engine access and consistent pattern timing across systems. This is a native integration, not simply an optional add-on. The VISE integration has been tested on two VODKA installations. RP69 includes additional recovery and pattern-memory fixes.
+> **VISE is the supported installation method going forward.** Starting with v0.14.1 (RP69), VIbrant requires VISE. The old standalone script hook could receive too few valid game updates, leading to extremely slow strobes, disappearing controller HUD indicators and intermittent environmental lighting on some installations. VIbrant now uses VISE’s script-tick and native-call interfaces for more reliable engine access and consistent pattern timing across systems. This is a native integration, not simply an optional add-on. The VISE integration has been tested on two VODKA installations. The upcoming v0.14.2 (RP75) update adds Lowline livery recovery and improved Alt-Tab handling.
 >
 > The old standalone v0.14.0 remains withdrawn. VISE is required for v0.14.1 and newer, but not for the v0.13.7 standalone edition. Do not combine the legacy DLL with the new ASI.
 
@@ -29,13 +29,15 @@ VIbrant brings emergency scenes to life with customizable emergency flash patter
 
 | Version | VISE required? | Best for |
 | --- | --- | --- |
-| **v0.14.1 — Custom Patterns** | Yes | Custom flash patterns, expanded vehicle support and the latest stability improvements |
+| **[Custom Patterns — v0.14.1 and newer](https://github.com/properrrr/VIbrant/releases)** | Yes | Custom flash patterns, expanded vehicle support and ongoing stability improvements |
 | **[v0.13.7 — Standalone](https://github.com/properrrr/VIbrant/releases/tag/v0.13.7)** | **No** | Easy drag-and-drop installation, original in-game flash patterns, enhanced environmental lighting and siren controller |
 
 > [!TIP]
 > **Prefer the original in-game patterns? No VISE needed!** [Download VIbrant v0.13.7](https://github.com/properrrr/VIbrant/releases/tag/v0.13.7) and simply extract `VIbrant.dll` and `VIbrant.ini` into your game's `mods` folder. This standalone edition keeps the factory flash patterns while providing VIbrant's lighting enhancements and siren controller. Use the installable release ZIP, not the source-code archive. This is an older release and does not include the new custom patterns or subsequent fixes.
 
-## 🚨 v0.14.1 — VISE & Vehicle Stability Update (RP69)
+## 🚨 v0.14.2 — Livery & Stability Update (RP75)
+
+**Release package prepared; check [GitHub Releases](https://github.com/properrrr/VIbrant/releases) for availability.**
 
 > [!WARNING]
 > **VIbrant is still in active development.** Most of the issues reported during recent testing have been addressed, but some bugs may still arise, especially when repeatedly spawning vehicles, switching cruisers or using different lighting configurations. We're actively working on fixes and adding support for more police vehicles. Please report any issues with your `plugins/VIbrant.log`.
@@ -46,7 +48,8 @@ VIbrant is no longer limited to factory flash patterns. Take control of your eme
 - **DVI Ultra, Ultra 12 and DVI Sync** — smooth native fades and deliberate inner/outer hard-flash alternation.
 - **Xbox pattern control** — cycle through patterns without reaching for your keyboard.
 - **Synchronized environmental lighting** — red and blue world illumination follows the active hard-flash pattern, including dark intervals.
-- **New vehicle: Vapid Lowline Police** — joins the Buffalo, Coquette and Stanier with mapped custom lighting patterns.
+- **Vapid Lowline Police — improved livery compatibility** — automatically selects among captured primary and alternate lighting configurations after preset changes, light cycling and pursuit transitions.
+- **Livery recovery** — revalidates changed lighting carriers and restores the selected compatible pattern when possible.
 - **Performance improvements** — reduced background processing, optimized native DVI updates and configurable lighting detail.
 
 - **VISE-native integration** — uses the SDK’s script-tick and native invocation interfaces instead of the standalone hook.
@@ -54,10 +57,10 @@ VIbrant is no longer limited to factory flash patterns. Take control of your eme
 - **Vehicle handoff and pattern recovery** — safely validates the next cruiser and can recover an exact previously recorded VIbrant lighting payload after a vehicle despawns. Unresolved live carriers are isolated; genuine restore-write failures retain a safety stop.
 - **Improved pattern memory** — preserves the selected preset across compatible cruisers, including temporary fallback for Amber Sweep on Coquette and interrupted pattern selections.
 - **Stolen police cruiser support (experimental)** — recognizes the four mapped models even if emergency classification fails, subject to driver-seat and exact lighting-layout validation.
-- **Focus-loss recovery** — normal Alt-Tab interruptions no longer consume the automatic recovery budget.
+- **Alt-Tab recovery** — retains guarded custom playback while game updates continue, suspends shortcuts outside the game, and revalidates on return.
 - **Simpler diagnostics** — `VIbrant.log` is written alongside the plugin (temporary-directory fallback if needed).
 
-RP69 passed 37 offline tests, including 240 pattern/vehicle-pair combinations and 80 simulated despawn handoffs. Earlier VISE builds were tested on two PCs, and Lowline playback has been reported working. Full RP69 long-session and stolen-cruiser testing is still ongoing. Universal compatibility and FPS improvements are not guaranteed.
+RP75 passed 42 offline test executables during development. The maintainer confirmed the Lowline livery fix in-game. Additional variants, overlapping lighting groups and long-session behavior remain under testing. Universal compatibility and FPS improvements are not guaranteed. The v0.14.2 package preserves the exact tested RP75 ASI; its log identifies it as `0.14.1-rp75-vise`.
 
 ## 🎮 Controls
 
@@ -89,7 +92,9 @@ The compact, equipment-inspired HUD includes a three-position slider, illuminate
 | Bravado Buffalo Police | 15 patterns |
 | Invetero Coquette Police | 14 patterns (no Amber Sweep) |
 | Vapid Stanier Police | 15 patterns |
-| Vapid Lowline Police | 15 patterns — new |
+| Vapid Lowline Police | 15 on mapped primary configurations; 6 experimental on alternate 47-row configuration |
+
+The alternate Lowline configuration supports W Split, W Double, W Comet, FS Double 80, FS Triple90 and DVI Ultra. Unsupported selections temporarily fall back to W Split while retaining the preferred pattern. Physical bank mapping and overlapping-group behavior remain experimental.
 
 > [!IMPORTANT]
 > Only these four mapped police models are supported for custom patterns. Exact lighting configurations are required; incompatible variants and other vehicles (including the Bison 1800) retain factory patterns. Naturally spawned or stolen cruisers can qualify when their mapped equipment matches. This is not universal support for AI lighting or every vehicle variant.
@@ -112,7 +117,7 @@ Native DVI fade illumination uses an optional estimated synchronization setting,
 1. Close the game completely.
 2. Install or enable VISE through the VODKA Launcher if your launcher version offers that option. Alternatively, install VISE from its [official releases](https://github.com/letilav0/VISE/releases) following its instructions.
 3. Remove the old standalone `VIbrant.dll` and its INI from the game's `mods` folder (back up your settings first). Do not run both versions.
-4. Download the installable `VIbrant-v0.14.1.zip` once available on [GitHub Releases](https://github.com/properrrr/VIbrant/releases). Extract it into your VODKA root so the two files below land in `plugins`.
+4. Download the latest installable VIbrant ZIP from [GitHub Releases](https://github.com/properrrr/VIbrant/releases). Extract it into your VODKA root so the two files below land in `plugins`.
 5. Launch the game normally, enter a supported cruiser and activate the emergency lights. Restart the game completely when updating; do not hot-reload VIbrant.
 
 ```text
@@ -152,7 +157,7 @@ HUD visibility and auto-hide can be configured in the release INI. Set `PatternS
 ## Compatibility
 
 - Windows x64, supported game image **1.0.2.1**.
-- The VISE integration was tested on two separate **VODKA** installations. RP69 incorporates follow-up stability fixes and four mapped vehicle profiles; live regression testing continues.
+- The VISE integration was tested on two separate **VODKA** installations. RP75 adds Lowline group selection and livery recovery across the mapped configurations; live regression testing continues.
 - VISE is required for new VISE-based releases. LarpCity / CNF and other runners are not yet verified with this integration.
 - Xbox controller and keyboard.
 - Borderless or windowed mode for the HUD.
@@ -170,7 +175,7 @@ Avoid competing siren controllers or script hooks unless compatibility is confir
 - [ ] **Improved DVI lighting** — refine fade transitions and environmental synchronization.
 - [ ] **Continued FPS optimization** — improve realism while minimizing performance impact.
 
-These are planned areas of development, not features included in v0.14.1. VIbrant remains a pre-1.0 project. More bug fixes and supported vehicles are actively being worked on.
+These are planned areas of development, not features included in v0.14.2. VIbrant remains a pre-1.0 project. More bug fixes and supported vehicles are actively being worked on.
 
 ## Feedback
 
