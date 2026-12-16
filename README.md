@@ -23,7 +23,17 @@ VIbrant brings emergency scenes to life with customizable emergency flash patter
 > [!IMPORTANT]
 > **VISE is the supported installation method going forward.** Starting with v0.14.1 (RP69), VIbrant requires VISE. The old standalone script hook could receive too few valid game updates, leading to extremely slow strobes, disappearing controller HUD indicators and intermittent environmental lighting on some installations. VIbrant now uses VISE’s script-tick and native-call interfaces for more reliable engine access and consistent pattern timing across systems. This is a native integration, not simply an optional add-on. The VISE integration has been tested on two VODKA installations. RP69 includes additional recovery and pattern-memory fixes.
 >
-> The old standalone v0.14.0 remains withdrawn. Until the new release ZIP is published on GitHub, [v0.13.7](https://github.com/properrrr/VIbrant/releases/tag/v0.13.7) remains available as a legacy standalone download. Do not combine the legacy DLL with the new ASI.
+> The old standalone v0.14.0 remains withdrawn. VISE is required for v0.14.1 and newer, but not for the v0.13.7 standalone edition. Do not combine the legacy DLL with the new ASI.
+
+## Choose your version
+
+| Version | VISE required? | Best for |
+| --- | --- | --- |
+| **v0.14.1 — Custom Patterns** | Yes | Custom flash patterns, expanded vehicle support and the latest stability improvements |
+| **[v0.13.7 — Standalone](https://github.com/properrrr/VIbrant/releases/tag/v0.13.7)** | **No** | Easy drag-and-drop installation, original in-game flash patterns, enhanced environmental lighting and siren controller |
+
+> [!TIP]
+> **Prefer the original in-game patterns? No VISE needed!** [Download VIbrant v0.13.7](https://github.com/properrrr/VIbrant/releases/tag/v0.13.7) and simply extract `VIbrant.dll` and `VIbrant.ini` into your game's `mods` folder. This standalone edition keeps the factory flash patterns while providing VIbrant's lighting enhancements and siren controller. Use the installable release ZIP, not the source-code archive. This is an older release and does not include the new custom patterns or subsequent fixes.
 
 ## 🚨 v0.14.1 — VISE & Vehicle Stability Update (RP69)
 
@@ -91,7 +101,7 @@ The compact, equipment-inspired HUD includes a three-position slider, illuminate
 - **Pursuit mode and pattern memory** — retain normal game siren controls and session pattern preferences.
 - **Authentic audio feedback** — ST300 confirmation tone for supported pattern and mode changes.
 - **Parked vehicle lighting and optional AI illumination** — supplemental AI lighting is off by default to prioritize FPS.
-- **VISE integration** — VISE is required from v0.14.1 onward; legacy standalone builds are no longer the preferred method.
+- **VISE integration** — VISE is required from v0.14.1 onward; v0.13.7 remains available as a standalone option for factory patterns.
 
 Native DVI fade illumination uses an optional estimated synchronization setting, disabled by default. Full visor/rear deck synchronization and synchronization between separate vehicles are planned, not included features.
 
@@ -118,7 +128,7 @@ VODKA/
 
 The installable package includes corresponding source and licensing materials in `Extras`. Players only need the ASI and INI in the plugins folder after VISE is installed.
 
-For legacy standalone v0.13.7 only, follow that release's original installation instructions.
+For [standalone v0.13.7](https://github.com/properrrr/VIbrant/releases/tag/v0.13.7), VISE is not required. With the game closed, extract the DLL and INI into `mods` and follow that release's original installation instructions. If switching from a VISE-based VIbrant build, remove its ASI and INI from `plugins` first.
 
 ## Configuration
 
