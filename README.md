@@ -5,7 +5,7 @@
 <p align="center"><strong>Emergency Lighting Enhancement by Proper</strong></p>
 <p align="center">Your lights. Your pattern. Your control.</p>
 <p align="center">
-  <a href="https://github.com/letilav0/VISE/releases"><img src="https://img.shields.io/badge/VISE-Required%20for%20RP62%2B-blue" alt="VISE required for RP62 and newer"></a>
+  <a href="https://github.com/letilav0/VISE/releases"><img src="https://img.shields.io/badge/VISE-Required%20from%20v0.14.1-blue" alt="VISE required from v0.14.1"></a>
   <a href="https://github.com/properrrr/VIbrant/releases"><img src="https://img.shields.io/github/downloads/properrrr/VIbrant/total?label=Downloads" alt="Total downloads"></a>
   <a href="https://github.com/properrrr/VIbrant/stargazers"><img src="https://img.shields.io/github/stars/properrrr/VIbrant?label=Stars" alt="GitHub stars"></a>
   <a href="LICENSE.txt"><img src="https://img.shields.io/badge/License-GPL--3.0-blue" alt="GPL-3.0 license"></a>
@@ -21,11 +21,11 @@ VIbrant brings emergency scenes to life with customizable emergency flash patter
 **Inspired by real-world emergency lighting. Built for Vice City. Controlled by you.**
 
 > [!IMPORTANT]
-> **VISE is the supported installation method going forward.** Our new VISE-integrated build (RP62, the v0.14.1 candidate) has now been successfully tested on two separate VODKA installations. VISE is required for this build and future VISE-based releases, not merely an optional add-on. It replaces VIbrant’s older standalone script hook, which could cause very slow flash patterns, disappearing HUD indicators and intermittent environmental lighting on some systems.
+> **VISE is the supported installation method going forward.** Starting with v0.14.1 (RP63), VIbrant requires VISE. The old standalone script hook could receive too few valid game updates, leading to extremely slow strobes, disappearing controller HUD indicators and intermittent environmental lighting on some installations. VIbrant now uses VISE’s script-tick and native-call interfaces for more reliable engine access and consistent pattern timing across systems. This is a native integration, not simply an optional add-on. The VISE build has been tested on two VODKA installations, and the RP63 vehicle-switching fix was confirmed working in follow-up testing.
 >
 > The old standalone v0.14.0 remains withdrawn. Until the new release ZIP is published on GitHub, [v0.13.7](https://github.com/properrrr/VIbrant/releases/tag/v0.13.7) remains available as a legacy standalone download. Do not combine the legacy DLL with the new ASI.
 
-## 🚨 v0.14.1 — VISE Integration Update (release candidate RP62)
+## 🚨 v0.14.1 — The VISE Integration Update (RP63)
 
 VIbrant is no longer limited to factory flash patterns. Take control of your emergency lighting in real time using your keyboard or Xbox controller.
 
@@ -33,14 +33,15 @@ VIbrant is no longer limited to factory flash patterns. Take control of your eme
 - **DVI Ultra, Ultra 12 and DVI Sync** — smooth native fades and deliberate inner/outer hard-flash alternation.
 - **Xbox pattern control** — cycle through patterns without reaching for your keyboard.
 - **Synchronized environmental lighting** — red and blue world illumination follows the active hard-flash pattern, including dark intervals.
-- **Expanded vehicle compatibility** — custom patterns tested on three police variants.
+- **Expanded vehicle compatibility** — Buffalo, Coquette and Stainer profiles retained, with a fix for switching vehicles without restarting.
 - **Performance improvements** — reduced background processing, optimized native DVI updates and configurable lighting detail.
 
 - **VISE-native integration** — uses the SDK’s script-tick and native invocation interfaces instead of the standalone hook.
 - **Parked pattern retention** — supported nearby cruisers retain their selected custom pattern when the player exits and reenters, while emergency lights remain active.
+- **Vehicle handoff fix** — safely releases the previous cruiser’s lighting data and validates the next cruiser independently, fixing the issue where only the first vehicle in a session could use custom patterns. Unresolved live carriers are isolated; genuine restore-write failures retain a safety stop.
 - **Simpler diagnostics** — `VIbrant.log` is written alongside the plugin (temporary-directory fallback if needed).
 
-The VISE build has been tested successfully on two PCs; universal compatibility and FPS improvements are not guaranteed.
+The VISE build has been tested on two PCs, with the RP63 vehicle handoff fix reported working. Universal compatibility and FPS improvements are not guaranteed.
 
 ## 🎮 Controls
 
@@ -74,7 +75,7 @@ The compact, equipment-inspired HUD includes a three-position slider, illuminate
 | Stainer (Crown Victoria-style cruiser) | ✅ Tested |
 
 > [!IMPORTANT]
-> These are the three police variants tested with the v0.14.0 pattern system carried forward into the VISE build; not every variant has been retested on every PC. Other vehicles may retain factory patterns. Pattern availability varies by lighting equipment.
+> These are the three supported police profiles. RP63 fixes a vehicle transition issue that could disable later vehicles in the same session; follow-up testing confirmed the fix. Not every configuration has been retested. Other vehicles may retain factory patterns. Pattern availability varies by lighting equipment.
 
 ## Features
 
@@ -83,7 +84,7 @@ The compact, equipment-inspired HUD includes a three-position slider, illuminate
 - **Pursuit mode and pattern memory** — retain normal game siren controls and session pattern preferences.
 - **Authentic audio feedback** — ST300 confirmation tone for supported pattern and mode changes.
 - **Parked vehicle lighting and optional AI illumination** — supplemental AI lighting is off by default to prioritize FPS.
-- **VISE integration** — VISE is required for RP62 and newer VISE-based builds; legacy standalone builds are no longer the preferred method.
+- **VISE integration** — VISE is required from v0.14.1 onward; legacy standalone builds are no longer the preferred method.
 
 Native DVI fade illumination uses an optional estimated synchronization setting, disabled by default. Full visor/rear deck synchronization and synchronization between separate vehicles are planned, not included features.
 
@@ -134,7 +135,7 @@ HUD visibility and auto-hide can be configured in the release INI. Set `PatternS
 ## Compatibility
 
 - Windows x64, supported game image **1.0.2.1**.
-- RP62 VISE integration was successfully tested on two separate **VODKA** installations.
+- The VISE integration was tested on two separate **VODKA** installations; RP63 vehicle handoff was confirmed working in follow-up testing.
 - VISE is required for new VISE-based releases. LarpCity / CNF and other runners are not yet verified with this integration.
 - Xbox controller and keyboard.
 - Borderless or windowed mode for the HUD.
@@ -152,7 +153,7 @@ Avoid competing siren controllers or script hooks unless compatibility is confir
 - [ ] **Improved DVI lighting** — refine fade transitions and environmental synchronization.
 - [ ] **Continued FPS optimization** — improve realism while minimizing performance impact.
 
-These are planned areas of development, not features included in RP62. VIbrant remains a pre-1.0 project.
+These are planned areas of development, not features included in v0.14.1. VIbrant remains a pre-1.0 project.
 
 ## Feedback
 
