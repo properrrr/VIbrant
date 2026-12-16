@@ -5,14 +5,14 @@
 <p align="center"><strong>Emergency Lighting Enhancement by Proper</strong></p>
 <p align="center">Your lights. Your pattern. Your control.</p>
 <p align="center">
-  <a href="https://github.com/properrrr/VIbrant/releases/latest"><img src="https://img.shields.io/github/v/release/properrrr/VIbrant?label=Latest%20release" alt="Latest release"></a>
+  <a href="https://github.com/properrrr/VIbrant/releases/tag/v0.13.7"><img src="https://img.shields.io/badge/Recommended-v0.13.7-blue" alt="Recommended release v0.13.7"></a>
   <a href="https://github.com/properrrr/VIbrant/releases"><img src="https://img.shields.io/github/downloads/properrrr/VIbrant/total?label=Downloads" alt="Total downloads"></a>
   <a href="https://github.com/properrrr/VIbrant/stargazers"><img src="https://img.shields.io/github/stars/properrrr/VIbrant?label=Stars" alt="GitHub stars"></a>
   <a href="LICENSE.txt"><img src="https://img.shields.io/badge/License-GPL--3.0-blue" alt="GPL-3.0 license"></a>
 </p>
 <p align="center">Windows x64 · Game build 1.0.2.1</p>
 <p align="center">
-  <a href="https://github.com/properrrr/VIbrant/releases/latest"><strong>Download latest release</strong></a> ·
+  <a href="https://github.com/properrrr/VIbrant/releases/tag/v0.13.7"><strong>Download previous stable release (v0.13.7)</strong></a> ·
   <a href="https://github.com/properrrr/VIbrant/issues">Report an issue</a>
 </p>
 
@@ -20,7 +20,10 @@ VIbrant brings emergency scenes to life with customizable emergency flash patter
 
 **Inspired by real-world emergency lighting. Built for Vice City. Controlled by you.**
 
-## 🚨 v0.14.0 — Pattern Control Is Here!
+> [!WARNING]
+> **v0.14.0 temporarily withdrawn pending a compatibility investigation.** Custom pattern names may appear without changing the actual vehicle lights on some installations. Please use [v0.13.7](https://github.com/properrrr/VIbrant/releases/tag/v0.13.7) in the meantime.
+
+## 🚨 v0.14.0 — Pattern Control Update (temporarily withdrawn)
 
 VIbrant is no longer limited to factory flash patterns. Take control of your emergency lighting in real time using your keyboard or Xbox controller.
 
@@ -31,7 +34,7 @@ VIbrant is no longer limited to factory flash patterns. Take control of your eme
 - **Expanded vehicle compatibility** — custom patterns tested on three police variants.
 - **Performance improvements** — reduced background processing, optimized native DVI updates and configurable lighting detail.
 
-[Read the full v0.14.0 release notes](https://github.com/properrrr/VIbrant/releases/tag/v0.14.0)
+[Read the v0.14.0 release notes (download on hold)](https://github.com/properrrr/VIbrant/releases/tag/v0.14.0)
 
 ## 🎮 Controls
 
@@ -80,7 +83,7 @@ Native DVI fade illumination uses an optional estimated synchronization setting,
 
 ## 📦 Installation
 
-1. Download **VIbrant-v0.14.0.zip** from [Releases](https://github.com/properrrr/VIbrant/releases/latest).
+1. While v0.14.0 is withdrawn, download the [v0.13.7 release ZIP](https://github.com/properrrr/VIbrant/releases/tag/v0.13.7) and follow its included instructions.
 2. Close the game and back up your existing mod settings if updating.
 3. Extract `VIbrant.dll` and `VIbrant.ini` into the game's `mods` folder, replacing previous versions.
 4. Launch the game, enter a supported police vehicle and activate your emergency lights.
