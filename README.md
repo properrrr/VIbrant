@@ -5,25 +5,27 @@
 <p align="center"><strong>Emergency Lighting Enhancement by Proper</strong></p>
 <p align="center">Your lights. Your pattern. Your control.</p>
 <p align="center">
-  <a href="https://github.com/properrrr/VIbrant/releases/tag/v0.13.7"><img src="https://img.shields.io/badge/Recommended-v0.13.7-blue" alt="Recommended release v0.13.7"></a>
+  <a href="https://github.com/letilav0/VISE/releases"><img src="https://img.shields.io/badge/VISE-Required%20for%20RP62%2B-blue" alt="VISE required for RP62 and newer"></a>
   <a href="https://github.com/properrrr/VIbrant/releases"><img src="https://img.shields.io/github/downloads/properrrr/VIbrant/total?label=Downloads" alt="Total downloads"></a>
   <a href="https://github.com/properrrr/VIbrant/stargazers"><img src="https://img.shields.io/github/stars/properrrr/VIbrant?label=Stars" alt="GitHub stars"></a>
   <a href="LICENSE.txt"><img src="https://img.shields.io/badge/License-GPL--3.0-blue" alt="GPL-3.0 license"></a>
 </p>
-<p align="center">Windows x64 · Game build 1.0.2.1</p>
+<p align="center">Windows x64 · Game build 1.0.2.1 · VISE integration</p>
 <p align="center">
-  <a href="https://github.com/properrrr/VIbrant/releases/tag/v0.13.7"><strong>Download previous stable release (v0.13.7)</strong></a> ·
+  <a href="https://github.com/properrrr/VIbrant/releases"><strong>Releases</strong></a> ·
   <a href="https://github.com/properrrr/VIbrant/issues">Report an issue</a>
 </p>
 
-VIbrant brings emergency scenes to life with customizable emergency flash patterns, synchronized red and blue environmental lighting, authentic audible feedback and a police-inspired siren controller. Designed for immersive patrol gameplay without an additional script extender.
+VIbrant brings emergency scenes to life with customizable emergency flash patterns, synchronized red and blue environmental lighting, authentic audible feedback and a police-inspired siren controller. Designed for immersive patrol gameplay. New builds use VISE for reliable game updates and native calls.
 
 **Inspired by real-world emergency lighting. Built for Vice City. Controlled by you.**
 
-> [!WARNING]
-> **v0.14.0 temporarily withdrawn pending a compatibility investigation.** Custom pattern names may appear without changing the actual vehicle lights on some installations. Please use [v0.13.7](https://github.com/properrrr/VIbrant/releases/tag/v0.13.7) in the meantime.
+> [!IMPORTANT]
+> **VISE is the supported installation method going forward.** Our new VISE-integrated build (RP62, the v0.14.1 candidate) has now been successfully tested on two separate VODKA installations. VISE is required for this build and future VISE-based releases, not merely an optional add-on. It replaces VIbrant’s older standalone script hook, which could cause very slow flash patterns, disappearing HUD indicators and intermittent environmental lighting on some systems.
+>
+> The old standalone v0.14.0 remains withdrawn. Until the new release ZIP is published on GitHub, [v0.13.7](https://github.com/properrrr/VIbrant/releases/tag/v0.13.7) remains available as a legacy standalone download. Do not combine the legacy DLL with the new ASI.
 
-## 🚨 v0.14.0 — Pattern Control Update (temporarily withdrawn)
+## 🚨 v0.14.1 — VISE Integration Update (release candidate RP62)
 
 VIbrant is no longer limited to factory flash patterns. Take control of your emergency lighting in real time using your keyboard or Xbox controller.
 
@@ -34,7 +36,11 @@ VIbrant is no longer limited to factory flash patterns. Take control of your eme
 - **Expanded vehicle compatibility** — custom patterns tested on three police variants.
 - **Performance improvements** — reduced background processing, optimized native DVI updates and configurable lighting detail.
 
-[Read the v0.14.0 release notes (download on hold)](https://github.com/properrrr/VIbrant/releases/tag/v0.14.0)
+- **VISE-native integration** — uses the SDK’s script-tick and native invocation interfaces instead of the standalone hook.
+- **Parked pattern retention** — supported nearby cruisers retain their selected custom pattern when the player exits and reenters, while emergency lights remain active.
+- **Simpler diagnostics** — `VIbrant.log` is written alongside the plugin (temporary-directory fallback if needed).
+
+The VISE build has been tested successfully on two PCs; universal compatibility and FPS improvements are not guaranteed.
 
 ## 🎮 Controls
 
@@ -68,7 +74,7 @@ The compact, equipment-inspired HUD includes a three-position slider, illuminate
 | Stainer (Crown Victoria-style cruiser) | ✅ Tested |
 
 > [!IMPORTANT]
-> These are the only three police variants tested with v0.14.0 custom pattern control. Other vehicles may retain factory patterns. Pattern availability varies by lighting equipment.
+> These are the three police variants tested with the v0.14.0 pattern system carried forward into the VISE build; not every variant has been retested on every PC. Other vehicles may retain factory patterns. Pattern availability varies by lighting equipment.
 
 ## Features
 
@@ -77,21 +83,34 @@ The compact, equipment-inspired HUD includes a three-position slider, illuminate
 - **Pursuit mode and pattern memory** — retain normal game siren controls and session pattern preferences.
 - **Authentic audio feedback** — ST300 confirmation tone for supported pattern and mode changes.
 - **Parked vehicle lighting and optional AI illumination** — supplemental AI lighting is off by default to prioritize FPS.
-- **Standalone installation** — no VISE or ViceHook dependency.
+- **VISE integration** — VISE is required for RP62 and newer VISE-based builds; legacy standalone builds are no longer the preferred method.
 
 Native DVI fade illumination uses an optional estimated synchronization setting, disabled by default. Full visor/rear deck synchronization and synchronization between separate vehicles are planned, not included features.
 
-## 📦 Installation
+## 📦 Installation — VISE (new builds)
 
-1. While v0.14.0 is withdrawn, download the [v0.13.7 release ZIP](https://github.com/properrrr/VIbrant/releases/tag/v0.13.7) and follow its included instructions.
-2. Close the game and back up your existing mod settings if updating.
-3. Extract `VIbrant.dll` and `VIbrant.ini` into the game's `mods` folder, replacing previous versions.
-4. Launch the game, enter a supported police vehicle and activate your emergency lights.
+**Requirements:** Windows x64, supported game build 1.0.2.1, and [VISE](https://github.com/letilav0/VISE/releases) (tested SDK target v0.6.0 / host ABI 1.7).
+
+1. Close the game completely.
+2. Install or enable VISE through the VODKA Launcher if your launcher version offers that option. Alternatively, install VISE from its [official releases](https://github.com/letilav0/VISE/releases) following its instructions.
+3. Remove the old standalone `VIbrant.dll` and its INI from the game's `mods` folder (back up your settings first). Do not run both versions.
+4. Download the new VISE-compatible release ZIP once available on [GitHub Releases](https://github.com/properrrr/VIbrant/releases). Extract it into your VODKA root so the two files below land in `plugins`.
+5. Launch the game normally, enter a supported cruiser and activate the emergency lights. Restart the game completely when updating; do not hot-reload VIbrant.
+
+```text
+VODKA/
+  plugins/
+    VIbrant.asi
+    VIbrant.ini
+    VIbrant.log    (created on launch)
+```
 
 > [!NOTE]
-> Use the updated INI included with the release. Only install one version at a time. The automatically generated GitHub source-code ZIP is not the installable mod.
+> Use the INI included with the new build. The GitHub-generated source-code ZIP is not the installable mod. If the plugin does not initialize, check the VISE log and `plugins/VIbrant.log` (or Windows Temp if the plugin folder is not writable).
 
-The release includes `README.md` and an `Extras` folder with corresponding source and licensing materials. Players only need the DLL and INI in the mods folder.
+The installable package includes corresponding source and licensing materials in `Extras`. Players only need the ASI and INI in the plugins folder after VISE is installed.
+
+For legacy standalone v0.13.7 only, follow that release's original installation instructions.
 
 ## Configuration
 
@@ -115,8 +134,8 @@ HUD visibility and auto-hide can be configured in the release INI. Set `PatternS
 ## Compatibility
 
 - Windows x64, supported game image **1.0.2.1**.
-- v0.14.0 custom pattern testing was performed in **VODKA** by the maintainer.
-- LarpCity / CNF was listed for earlier releases; v0.14.0 custom pattern compatibility there is not verified.
+- RP62 VISE integration was successfully tested on two separate **VODKA** installations.
+- VISE is required for new VISE-based releases. LarpCity / CNF and other runners are not yet verified with this integration.
 - Xbox controller and keyboard.
 - Borderless or windowed mode for the HUD.
 
@@ -133,11 +152,11 @@ Avoid competing siren controllers or script hooks unless compatibility is confir
 - [ ] **Improved DVI lighting** — refine fade transitions and environmental synchronization.
 - [ ] **Continued FPS optimization** — improve realism while minimizing performance impact.
 
-These are planned areas of development, not features included in v0.14.0. VIbrant remains a pre-1.0 project.
+These are planned areas of development, not features included in RP62. VIbrant remains a pre-1.0 project.
 
 ## Feedback
 
-Share your clips, favorite patterns and feature requests! Report bugs and suggestions through [GitHub Issues](https://github.com/properrrr/VIbrant/issues). Include your VIbrant version, game/launcher build, hardware, other mods, reproduction steps and `VIbrant.log` (remove private information before posting).
+Share your clips, favorite patterns and feature requests! Report bugs and suggestions through [GitHub Issues](https://github.com/properrrr/VIbrant/issues). Include your VIbrant version, game/launcher build, hardware, other mods, reproduction steps and `plugins/VIbrant.log` plus the VISE log if relevant (remove private information before posting).
 
 If you enjoy VIbrant, consider giving the repository a ⭐.
 
