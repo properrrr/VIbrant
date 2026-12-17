@@ -21,7 +21,7 @@ VIbrant brings emergency scenes to life with customizable emergency flash patter
 **Inspired by real-world emergency lighting. Built for Vice City. Controlled by you.**
 
 > [!IMPORTANT]
-> **VISE is the supported installation method going forward.** Starting with v0.14.1 (RP69), VIbrant requires VISE. The old standalone script hook could receive too few valid game updates, leading to extremely slow strobes, disappearing controller HUD indicators and intermittent environmental lighting on some installations. VIbrant now uses VISE’s script-tick and native-call interfaces for more reliable engine access and consistent pattern timing across systems. This is a native integration, not simply an optional add-on. The VISE integration has been tested on two VODKA installations. The v0.14.2 update adds Lowline livery recovery and improved Alt-Tab handling; v0.14.3 introduces experimental auxiliary lighting synchronization.
+> **VISE is the supported installation method going forward.** Starting with v0.14.1 (RP69), VIbrant requires VISE. The old standalone script hook could receive too few valid game updates, leading to extremely slow strobes, disappearing controller HUD indicators and intermittent environmental lighting on some installations. VIbrant now uses VISE’s script-tick and native-call interfaces for more reliable engine access and consistent pattern timing across systems. This is a native integration, not simply an optional add-on. The VISE integration has been tested on two VODKA installations. The v0.14.2 update adds Lowline livery recovery and improved Alt-Tab handling; v0.14.3 introduces experimental auxiliary lighting synchronization. **v0.15.5 adds a larger illuminated HUD, custom siren audio and another FPS optimization pass.**
 >
 > The old standalone v0.14.0 remains withdrawn. VISE is required for v0.14.1 and newer, but not for the v0.13.7 standalone edition. Do not combine the legacy DLL with the new ASI.
 
@@ -29,13 +29,26 @@ VIbrant brings emergency scenes to life with customizable emergency flash patter
 
 | Version | VISE required? | Best for |
 | --- | --- | --- |
-| **[Custom Patterns — v0.14.1 and newer](https://github.com/properrrr/VIbrant/releases)** | Yes | Custom flash patterns, expanded vehicle support and ongoing stability improvements |
+| **[v0.15.5 — Latest release](https://github.com/properrrr/VIbrant/releases/tag/0.15.5)** | Yes | Custom flash patterns, synchronized rear deck lights, custom sirens, illuminated HUD and performance improvements |
 | **[v0.13.7 — Standalone](https://github.com/properrrr/VIbrant/releases/tag/v0.13.7)** | **No** | Easy drag-and-drop installation, original in-game flash patterns, enhanced environmental lighting and siren controller |
 
 > [!TIP]
 > **Prefer the original in-game patterns? No VISE needed!** [Download VIbrant v0.13.7](https://github.com/properrrr/VIbrant/releases/tag/v0.13.7) and simply extract `VIbrant.dll` and `VIbrant.ini` into your game's `mods` folder. This standalone edition keeps the factory flash patterns while providing VIbrant's lighting enhancements and siren controller. Use the installable release ZIP, not the source-code archive. This is an older release and does not include the new custom patterns or subsequent fixes.
 
-## 🚨 v0.14.3 — Deck Light Sync (RP78)
+## 🚨 v0.15.5 — Custom Sirens & Illuminated HUD (RP86)
+
+**[Download VIbrant v0.15.5](https://github.com/properrrr/VIbrant/releases/download/0.15.5/VIbrant-v0.15.5.zip)** · [Release notes](https://github.com/properrrr/VIbrant/releases/tag/0.15.5)
+
+- **Custom sirens:** Wail, Sweep and Alt Sweep with real-time tone selection.
+- **Sustained FS SSP OLT airhorn:** hold the left thumbstick (L3) for horn; release to resume the selected siren in pursuit.
+- **Illuminated 400×174 siren controller:** active siren and horn buttons, original three-stage slider and flash pattern display.
+- **Stereo audio depth:** pre-rendered reflections, configurable reverb and independent siren and airhorn volume.
+- **Performance pass:** optimized guarded lighting writes and companion-bank processing while preserving pattern timing and rear deck synchronization.
+- **Alt-Tab audio handling:** custom audio is suspended in the background while retaining stock-siren mute ownership during valid pursuit callbacks.
+
+The installable release includes the tested Windows x64 ASI, INI, four selected audio recordings, source and credits. The maintainer confirmed the private build works in-game; 50 offline tests passed during development. Audio is local stereo, not game-native positional audio. Front visor lights still flash together; independent synchronization remains in development.
+
+## v0.14.3 — Deck Light Sync (RP78)
 
 - **Rear deck synchronization** — rear deck emergency lights follow custom lightbar patterns, confirmed in-game on the Stanier.
 - **Auxiliary lighting integration** — front visor lights currently flash together; independent left/right control remains in development.
@@ -79,6 +92,10 @@ With custom emergency lighting active, hold RB for approximately 350 ms, then pr
 | --- | --- |
 | **RB + D-pad Right →** | Next custom pattern |
 | **RB + D-pad Down ↓** | Previous custom pattern |
+| **RB + D-pad Left ←** | Cycle Wail, Sweep and Alt Sweep in pursuit |
+| **Hold L3 (left thumbstick click)** | Custom airhorn |
+| **CTRL + F7** | Cycle custom sirens in pursuit |
+| **CTRL + F8** | Toggle stock/custom siren during pursuit (also HUD refresh shortcut) |
 | **END** | Next pattern |
 | **PAGE DOWN** | Previous pattern |
 | Stock siren toggle | Off → Lights only → Pursuit → Lights only → Off |
@@ -92,7 +109,7 @@ Controller shortcuts read inputs without replacing the game's bindings; overlapp
 </p>
 <p align="center"><em>Actual in-game HUD — lights-only mode with Pattern 1 selected (earlier version preview).</em></p>
 
-The compact, equipment-inspired HUD includes a three-position slider, illuminated OFF / LIGHTS / PURSUIT indicators, a live pattern display and audible pattern confirmation. Visibility and auto-hide are configurable. Use **borderless or windowed mode** for HUD compatibility; the panel is a separate click-through overlay.
+The v0.15.5 equipment-inspired HUD is larger (400×174) and adds individually illuminated WAIL, SWEEP, ALT SWEEP and HORN indicators above the three-position slider. It retains the illuminated OFF / LIGHTS / PURSUIT indicators, live pattern display and audible pattern confirmation. Visibility and auto-hide are configurable. Use **borderless or windowed mode** for HUD compatibility; the panel is a separate click-through overlay.
 
 ## 🚔 Supported Police Vehicles
 
@@ -113,7 +130,7 @@ The alternate Lowline configuration supports W Split, W Double, W Comet, FS Doub
 - **Custom emergency lighting** — aggressive pursuit strobes, slower warning sequences, Crossfire, Amber Sweep (where equipped), and DVI-inspired patterns.
 - **Enhanced environmental lighting** — adjustable intensity, range and spread on roads, buildings and surrounding objects.
 - **Pursuit mode and pattern memory** — retain normal game siren controls and session pattern preferences.
-- **Authentic audio feedback** — ST300 confirmation tone for supported pattern and mode changes.
+- **Custom audio** — three selectable siren recordings, sustained airhorn, stereo reflections, independent volume settings and ST300 confirmation tone for supported pattern and mode changes.
 - **Parked vehicle lighting and optional AI illumination** — supplemental AI lighting is off by default to prioritize FPS.
 - **VISE integration** — VISE is required from v0.14.1 onward; v0.13.7 remains available as a standalone option for factory patterns.
 
@@ -131,7 +148,7 @@ Native DVI fade illumination uses an optional estimated synchronization setting,
 1. Close the game completely.
 2. Install or enable VISE through the VODKA Launcher if your launcher version offers that option. Alternatively, install VISE from its [official releases](https://github.com/letilav0/VISE/releases) following its instructions.
 3. Remove the old standalone `VIbrant.dll` and its INI from the game's `mods` folder (back up your settings first). Do not run both versions.
-4. Download the latest installable VIbrant ZIP from [GitHub Releases](https://github.com/properrrr/VIbrant/releases). Extract it into your VODKA root so the two files below land in `plugins`.
+4. Download the latest installable VIbrant ZIP from [GitHub Releases](https://github.com/properrrr/VIbrant/releases). Extract it into your VODKA root so the ASI, INI and `VIbrant-Sirens` audio folder land in `plugins`. Alternatively, copy the contents of the ZIP's `plugins` folder directly into your existing plugins folder.
 5. Launch the game normally, enter a supported cruiser and activate the emergency lights. Restart the game completely when updating; do not hot-reload VIbrant.
 
 ```text
@@ -139,13 +156,14 @@ VODKA/
   plugins/
     VIbrant.asi
     VIbrant.ini
+    VIbrant-Sirens/   (custom siren and airhorn WAV files)
     VIbrant.log    (created on launch)
 ```
 
 > [!NOTE]
 > Use the INI included with the new build. The GitHub-generated source-code ZIP is not the installable mod. If the plugin does not initialize, check the VISE log and `plugins/VIbrant.log` (or Windows Temp if the plugin folder is not writable).
 
-The installable package includes corresponding source and licensing materials in `Extras`. Players only need the ASI and INI in the plugins folder after VISE is installed.
+The installable package includes corresponding source and licensing materials in `Extras`. Players need the ASI, INI and audio folder in the plugins folder after VISE is installed. The build script and Extras source files are for developers only; no compilation is needed for installation.
 
 For [standalone v0.13.7](https://github.com/properrrr/VIbrant/releases/tag/v0.13.7), VISE is not required. With the game closed, extract the DLL and INI into `mods` and follow that release's original installation instructions. If switching from a VISE-based VIbrant build, remove its ASI and INI from `plugins` first.
 
@@ -165,6 +183,11 @@ Edit `VIbrant.ini` with the game closed. The included release INI documents avai
 | Estimated native DVI fade illumination | Disabled |
 | Pattern confirmation sound | Enabled |
 | Siren-mode confirmation sound | Enabled |
+| Custom sirens | Enabled |
+| Default siren | Wail |
+| Siren volume | 18% |
+| Airhorn volume | 22% |
+| Reverb | 24% |
 
 HUD visibility and auto-hide can be configured in the release INI. Set `PatternSound=0` or `ModeSound=0` in `[Audio]` to disable the respective tone. Actual lighting calls and performance depend on the selected pattern, settings and game engine.
 
@@ -182,14 +205,16 @@ Avoid competing siren controllers or script hooks unless compatibility is confir
 
 - [ ] **Front windshield visor synchronization** — integrate visor lights into the selected custom pattern.
 - [x] **Rear deck synchronization** — introduced in v0.14.3; confirmed on Stanier.
-- [ ] **Custom sirens** — introduce customizable emergency siren tones inspired by real-world systems.
+- [x] **Custom sirens** — Wail, Sweep, Alt Sweep and sustained airhorn introduced in v0.15.5.
+- [x] **Illuminated siren HUD** — expanded panel with active audio indicators.
+- [ ] **Positional siren audio** — investigate game-space attenuation and environmental acoustics.
 - [ ] **Multi-vehicle synchronization** — coordinate flash patterns across separate emergency vehicles.
 - [ ] **Expanded vehicle support** — bring custom patterns to more emergency vehicles.
 - [ ] **Additional flash patterns** — expand Whelen and Federal Signal-inspired sequences.
 - [ ] **Improved DVI lighting** — refine fade transitions and environmental synchronization.
 - [ ] **Continued FPS optimization** — improve realism while minimizing performance impact.
 
-Unchecked items are planned areas of development, not features included in v0.14.3. VIbrant remains a pre-1.0 project. More bug fixes and supported vehicles are actively being worked on.
+Unchecked items are planned areas of development, not features included in v0.15.5. VIbrant remains a pre-1.0 project. More bug fixes and supported vehicles are actively being worked on.
 
 ## Feedback
 
@@ -203,11 +228,13 @@ If you enjoy VIbrant, consider giving the repository a ⭐.
 
 Thanks to [keiranross (Lightbar)](https://github.com/keiranross/lightbar), VISE contributors and [paulohenriquekavasouza (ViceNativeELS)](https://github.com/paulohenriquekavasouza/vicenativeels) for upstream research and code.
 
-**Audio credit:** Original ST300 confirmation tone from [Luxart Vehicle Control](https://github.com/TrevorBarns/luxart-vehicle-control). Upstream credits: Lt. Caine, TrevorBarns and Faction. See the [audio notice](source/AUDIO-NOTICE.txt) for provenance and additional attribution.
+**Custom siren and airhorn credits:** original recordings are credited to their respective recordists and pack creators: Whelen Cencom Sapphire 2.0 (Wail and Sweep), Raw Tones (Alt Sweep) and FS SSP OLT AIRHORN (sustained edit). See `AUDIO-CREDITS.txt` included in the release for provenance.
 
-VIbrant is licensed under [GPL-3.0](LICENSE.txt). See [UPSTREAM.txt](UPSTREAM.txt), [VISE-LICENSE.txt](VISE-LICENSE.txt) and [VICENATIVEELS-LICENSE.txt](VICENATIVEELS-LICENSE.txt). The installable release packages include corresponding source in Extras; the repository's main-branch source is pending synchronization with the HUD updates. Building the embedded audio requires Python 3 and FFmpeg.
+**Confirmation audio credit:** Original ST300 confirmation tone from [Luxart Vehicle Control](https://github.com/TrevorBarns/luxart-vehicle-control). Upstream credits: Lt. Caine, TrevorBarns and Faction. See the [audio notice](source/AUDIO-NOTICE.txt) for provenance and additional attribution.
 
-Unofficial fan mod; not affiliated with or endorsed by Rockstar Games, Take-Two, Whelen Engineering, Federal Signal or any siren equipment manufacturer. Pattern names and sequences are inspired by real-world equipment, not official manufacturer presets. No game executable or game assets included.
+VIbrant is licensed under [GPL-3.0](LICENSE.txt). See [UPSTREAM.txt](UPSTREAM.txt), [VISE-LICENSE.txt](VISE-LICENSE.txt) and [VICENATIVEELS-LICENSE.txt](VICENATIVEELS-LICENSE.txt). The installable release packages include corresponding source in Extras; the repository's main-branch source is pending synchronization with the latest HUD and audio updates. Building the embedded audio requires Python 3 and FFmpeg.
+
+Unofficial fan mod; not affiliated with or endorsed by Rockstar Games, Take-Two, Whelen Engineering, Federal Signal or any siren equipment manufacturer. Pattern names and sequences are inspired by real-world equipment, not official manufacturer presets. No game executable included. Selected custom audio recordings are separately credited.
 
 **Light up Vice City your way.**
 
