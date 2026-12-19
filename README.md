@@ -21,7 +21,7 @@ VIbrant brings emergency scenes to life with customizable emergency flash patter
 **Inspired by real-world emergency lighting. Built for Vice City. Controlled by you.**
 
 > [!IMPORTANT]
-> **VISE is the supported installation method going forward.** Starting with v0.14.1 (RP69), VIbrant requires VISE. The old standalone script hook could receive too few valid game updates, leading to extremely slow strobes, disappearing controller HUD indicators and intermittent environmental lighting on some installations. VIbrant now uses VISE’s script-tick and native-call interfaces for more reliable engine access and consistent pattern timing across systems. This is a native integration, not simply an optional add-on. The VISE integration has been tested on two VODKA installations. The v0.14.2 update adds Lowline livery recovery and improved Alt-Tab handling; v0.14.3 introduces experimental auxiliary lighting synchronization. **v0.15.5 adds a larger illuminated HUD, custom siren audio and another FPS optimization pass.**
+> **VISE is the supported installation method going forward.** Starting with v0.14.1 (RP69), VIbrant requires VISE. The old standalone script hook could receive too few valid game updates, leading to extremely slow strobes, disappearing controller HUD indicators and intermittent environmental lighting on some installations. VIbrant now uses VISE’s script-tick and native-call interfaces for more reliable engine access and consistent pattern timing across systems. This is a native integration, not simply an optional add-on. The VISE integration has been tested on two VODKA installations. The v0.14.2 update adds Lowline livery recovery and improved Alt-Tab handling; v0.14.3 introduces experimental auxiliary lighting synchronization. **v0.15.5 adds a larger illuminated HUD, custom siren audio and another FPS optimization pass. v0.15.6 expands support to the Sheriff Bravado Bison 1800 (preset 2).**
 >
 > The old standalone v0.14.0 remains withdrawn. VISE is required for v0.14.1 and newer, but not for the v0.13.7 standalone edition. Do not combine the legacy DLL with the new ASI.
 
@@ -34,6 +34,18 @@ VIbrant brings emergency scenes to life with customizable emergency flash patter
 
 > [!TIP]
 > **Prefer the original in-game patterns? No VISE needed!** [Download VIbrant v0.13.7](https://github.com/properrrr/VIbrant/releases/tag/v0.13.7) and simply extract `VIbrant.dll` and `VIbrant.ini` into your game's `mods` folder. This standalone edition keeps the factory flash patterns while providing VIbrant's lighting enhancements and siren controller. Use the installable release ZIP, not the source-code archive. This is an older release and does not include the new custom patterns or subsequent fixes.
+
+## 🚨 v0.15.6 — Sheriff Bison Update (RP92)
+
+**Maintainer-tested build prepared for release.** Check [GitHub Releases](https://github.com/properrrr/VIbrant/releases) for availability.
+
+- **First community-requested vehicle expansion:** Sheriff Bravado Bison 1800, Sheriff Department livery (vehicle preset 2).
+- **Corrected front and rear center lightbar synchronization** with custom flash patterns, verified in-game by the maintainer.
+- **Equipment-gated vehicle detection:** fallback for eligible Sheriff Bison vehicles not classified as emergency vehicles, including eligible personal vehicles. Personal registration handling has not yet been independently verified.
+- Retains existing custom patterns, rear deck synchronization, environmental lighting, HUD, sirens, controls and FPS optimizations.
+- Tested configuration: VODKA, VISE 0.8.0, game build 1.0.2.1. The exact RP92 ASI is preserved; 54 offline tests passed during development.
+
+The clean installable ZIP includes the ASI, INI, four audio recordings, installation instructions, credits and licenses. Corresponding source and build scripts are provided in a separate source archive. Experimental positional audio is not included; stable stereo audio is retained.
 
 ## 🚨 v0.15.5 — Custom Sirens & Illuminated HUD (RP86)
 
@@ -119,11 +131,12 @@ The v0.15.5 equipment-inspired HUD is larger (400×174) and adds individually il
 | Invetero Coquette Police | 14 patterns (no Amber Sweep) |
 | Vapid Stanier Police | 15 patterns |
 | Vapid Lowline Police | 15 on mapped primary configurations; 6 experimental on alternate 47-row configuration |
+| Sheriff Bravado Bison 1800 (Sheriff Department preset 2) | Mapped red/blue flash patterns with synchronized front/rear center lights (v0.15.6) |
 
 The alternate Lowline configuration supports W Split, W Double, W Comet, FS Double 80, FS Triple90 and DVI Ultra. Unsupported selections temporarily fall back to W Split while retaining the preferred pattern. Physical bank mapping and overlapping-group behavior remain experimental.
 
 > [!IMPORTANT]
-> Only these four mapped police models are supported for custom patterns. Exact lighting configurations are required; incompatible variants and other vehicles (including the Bison 1800) retain factory patterns. Naturally spawned or stolen cruisers can qualify when their mapped equipment matches. This is not universal support for AI lighting or every vehicle variant.
+> Exact lighting configurations are required. v0.15.6 adds mapped Sheriff Bison preset 2 support; the earlier v0.15.5 release supports the original four models only. Incompatible variants and other vehicles retain factory patterns. Naturally spawned or stolen cruisers can qualify when their mapped equipment matches. Eligible personally registered Sheriff Bison vehicles have a detection fallback in v0.15.6; registration handling still needs independent testing. This is not universal support for AI lighting or every vehicle variant.
 
 ## Features
 
@@ -163,7 +176,7 @@ VODKA/
 > [!NOTE]
 > Use the INI included with the new build. The GitHub-generated source-code ZIP is not the installable mod. If the plugin does not initialize, check the VISE log and `plugins/VIbrant.log` (or Windows Temp if the plugin folder is not writable).
 
-The installable package includes corresponding source and licensing materials in `Extras`. Players need the ASI, INI and audio folder in the plugins folder after VISE is installed. The build script and Extras source files are for developers only; no compilation is needed for installation.
+Players need only the ASI, INI and audio folder in the plugins folder after VISE is installed. Starting with v0.15.6, the installable ZIP contains the essential runtime files, instructions, credits and licenses; the corresponding source archive is provided separately for developers. Older releases bundle source in `Extras`. No compilation is needed for installation.
 
 For [standalone v0.13.7](https://github.com/properrrr/VIbrant/releases/tag/v0.13.7), VISE is not required. With the game closed, extract the DLL and INI into `mods` and follow that release's original installation instructions. If switching from a VISE-based VIbrant build, remove its ASI and INI from `plugins` first.
 
@@ -209,12 +222,13 @@ Avoid competing siren controllers or script hooks unless compatibility is confir
 - [x] **Illuminated siren HUD** — expanded panel with active audio indicators.
 - [ ] **Positional siren audio** — investigate game-space attenuation and environmental acoustics.
 - [ ] **Multi-vehicle synchronization** — coordinate flash patterns across separate emergency vehicles.
-- [ ] **Expanded vehicle support** — bring custom patterns to more emergency vehicles.
+- [x] **Sheriff Bison preset 2 support** — front and rear center synchronization verified in v0.15.6.
+- [ ] **Expanded vehicle support** — bring custom patterns to additional emergency vehicles.
 - [ ] **Additional flash patterns** — expand Whelen and Federal Signal-inspired sequences.
 - [ ] **Improved DVI lighting** — refine fade transitions and environmental synchronization.
 - [ ] **Continued FPS optimization** — improve realism while minimizing performance impact.
 
-Unchecked items are planned areas of development, not features included in v0.15.5. VIbrant remains a pre-1.0 project. More bug fixes and supported vehicles are actively being worked on.
+Unchecked items are planned areas of development, not features included in v0.15.6. VIbrant remains a pre-1.0 project. More bug fixes and supported vehicles are actively being worked on.
 
 ## Feedback
 
@@ -232,7 +246,7 @@ Thanks to [keiranross (Lightbar)](https://github.com/keiranross/lightbar), VISE 
 
 **Confirmation audio credit:** Original ST300 confirmation tone from [Luxart Vehicle Control](https://github.com/TrevorBarns/luxart-vehicle-control). Upstream credits: Lt. Caine, TrevorBarns and Faction. See the [audio notice](source/AUDIO-NOTICE.txt) for provenance and additional attribution.
 
-VIbrant is licensed under [GPL-3.0](LICENSE.txt). See [UPSTREAM.txt](UPSTREAM.txt), [VISE-LICENSE.txt](VISE-LICENSE.txt) and [VICENATIVEELS-LICENSE.txt](VICENATIVEELS-LICENSE.txt). The installable release packages include corresponding source in Extras; the repository's main-branch source is pending synchronization with the latest HUD and audio updates. Building the embedded audio requires Python 3 and FFmpeg.
+VIbrant is licensed under [GPL-3.0](LICENSE.txt). See [UPSTREAM.txt](UPSTREAM.txt), [VISE-LICENSE.txt](VISE-LICENSE.txt) and [VICENATIVEELS-LICENSE.txt](VICENATIVEELS-LICENSE.txt). Corresponding source is included in older release packages in Extras and provided separately starting with v0.15.6; the repository's main-branch source is pending synchronization with the latest updates. Building the embedded audio requires Python 3 and FFmpeg.
 
 Unofficial fan mod; not affiliated with or endorsed by Rockstar Games, Take-Two, Whelen Engineering, Federal Signal or any siren equipment manufacturer. Pattern names and sequences are inspired by real-world equipment, not official manufacturer presets. No game executable included. Selected custom audio recordings are separately credited.
 
