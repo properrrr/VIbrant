@@ -21,7 +21,7 @@ VIbrant brings emergency scenes to life with customizable emergency flash patter
 **Inspired by real-world emergency lighting. Built for Vice City. Controlled by you.**
 
 > [!IMPORTANT]
-> **VISE is the supported installation method going forward.** Starting with v0.14.1 (RP69), VIbrant requires VISE. The old standalone script hook could receive too few valid game updates, leading to extremely slow strobes, disappearing controller HUD indicators and intermittent environmental lighting on some installations. VIbrant now uses VISE’s script-tick and native-call interfaces for more reliable engine access and consistent pattern timing across systems. This is a native integration, not simply an optional add-on. The VISE integration has been tested on two VODKA installations. The v0.14.2 update adds Lowline livery recovery and improved Alt-Tab handling; v0.14.3 introduces experimental auxiliary lighting synchronization. **v0.15.5 adds a larger illuminated HUD, custom siren audio and another FPS optimization pass. v0.15.6 expands support to the Sheriff Bravado Bison 1800 (preset 2).**
+> **VISE is the supported installation method going forward.** Starting with v0.14.1 (RP69), VIbrant requires VISE. The old standalone script hook could receive too few valid game updates, leading to extremely slow strobes, disappearing controller HUD indicators and intermittent environmental lighting on some installations. VIbrant now uses VISE’s script-tick and native-call interfaces for more reliable engine access and consistent pattern timing across systems. This is a native integration, not simply an optional add-on. The VISE integration has been tested on two VODKA installations. The v0.14.2 update adds Lowline livery recovery and improved Alt-Tab handling; v0.14.3 introduces experimental auxiliary lighting synchronization. **v0.15.5 adds a larger illuminated HUD, custom siren audio and another FPS optimization pass. v0.15.6 expands support to the Sheriff Bravado Bison 1800 (preset 2). v0.15.7 refines native flash bursts, DVI timing, custom sirens and performance.**
 >
 > The old standalone v0.14.0 remains withdrawn. VISE is required for v0.14.1 and newer, but not for the v0.13.7 standalone edition. Do not combine the legacy DLL with the new ASI.
 
@@ -29,11 +29,25 @@ VIbrant brings emergency scenes to life with customizable emergency flash patter
 
 | Version | VISE required? | Best for |
 | --- | --- | --- |
-| **[v0.15.5 — Latest release](https://github.com/properrrr/VIbrant/releases/tag/0.15.5)** | Yes | Custom flash patterns, synchronized rear deck lights, custom sirens, illuminated HUD and performance improvements |
+| **[v0.15.7 — Native Burst & Performance Update](https://github.com/properrrr/VIbrant/releases)** | Yes | Realistic native bursts, slower DVI patterns, four siren tones, responsive airhorn, synchronized lighting and FPS optimizations |
 | **[v0.13.7 — Standalone](https://github.com/properrrr/VIbrant/releases/tag/v0.13.7)** | **No** | Easy drag-and-drop installation, original in-game flash patterns, enhanced environmental lighting and siren controller |
 
 > [!TIP]
 > **Prefer the original in-game patterns? No VISE needed!** [Download VIbrant v0.13.7](https://github.com/properrrr/VIbrant/releases/tag/v0.13.7) and simply extract `VIbrant.dll` and `VIbrant.ini` into your game's `mods` folder. This standalone edition keeps the factory flash patterns while providing VIbrant's lighting enhancements and siren controller. Use the installable release ZIP, not the source-code archive. This is an older release and does not include the new custom patterns or subsequent fixes.
+
+## 🚨 v0.15.7 — Native Burst & Performance Update (RP109)
+
+**Maintainer-tested release build.** Check [GitHub Releases](https://github.com/properrrr/VIbrant/releases) for the latest published download.
+
+- **Realistic native-engine bursts** on W Split, Crossfire, W Comet and W Action.
+- **Corrected flash sequencing** for W SigAlert, W Double, Amber Sweep, FS Legend, FS Quad75, FS Triple90, FS Double120 and FS Double 80. These retain scripted timing to avoid missing emitters.
+- **Refined DVI patterns:** deliberate inner/outer alternation in DVI Sync and slower native DVI Ultra / Ultra 12 curves.
+- **Performance improvements:** fewer redundant native queries and a 30 m supplemental illumination range cap for the eight restored scripted patterns.
+- **Four custom siren tones:** Wail, Sweep, Alt Sweep and Police Warning.
+- **Responsive sustained police airhorn:** hold L3 for the horn; release to resume the selected siren during pursuit.
+- **VIbrant by Proper** controller branding, existing HUD, rear deck synchronization and Sheriff Bison preset 2 support retained.
+
+The clean installable ZIP contains the ASI, INI, five selected audio recordings, credits and licenses. Corresponding GPL-3.0 source and build scripts are provided separately. The exact RP109 ASI was tested in-game by the maintainer; 59 offline test programs passed. FPS gains vary by vehicle and hardware. Full native burst coverage and game-native positional audio remain in development.
 
 ## 🚨 v0.15.6 — Sheriff Bison Update (RP92)
 
@@ -104,7 +118,7 @@ With custom emergency lighting active, hold RB for approximately 350 ms, then pr
 | --- | --- |
 | **RB + D-pad Right →** | Next custom pattern |
 | **RB + D-pad Down ↓** | Previous custom pattern |
-| **RB + D-pad Left ←** | Cycle Wail, Sweep and Alt Sweep in pursuit |
+| **RB + D-pad Left ←** | Cycle Wail, Sweep, Alt Sweep and Police Warning in pursuit |
 | **Hold L3 (left thumbstick click)** | Custom airhorn |
 | **CTRL + F7** | Cycle custom sirens in pursuit |
 | **CTRL + F8** | Toggle stock/custom siren during pursuit (also HUD refresh shortcut) |
@@ -121,7 +135,7 @@ Controller shortcuts read inputs without replacing the game's bindings; overlapp
 </p>
 <p align="center"><em>Actual in-game HUD — lights-only mode with Pattern 1 selected (earlier version preview).</em></p>
 
-The v0.15.5 equipment-inspired HUD is larger (400×174) and adds individually illuminated WAIL, SWEEP, ALT SWEEP and HORN indicators above the three-position slider. It retains the illuminated OFF / LIGHTS / PURSUIT indicators, live pattern display and audible pattern confirmation. Visibility and auto-hide are configurable. Use **borderless or windowed mode** for HUD compatibility; the panel is a separate click-through overlay.
+The equipment-inspired HUD introduced in v0.15.5 is larger (400×174). The v0.15.7 controller adds VIbrant by Proper branding and indicates the active siren tone or airhorn above the three-position slider. It retains the illuminated OFF / LIGHTS / PURSUIT indicators, live pattern display and audible pattern confirmation. Visibility and auto-hide are configurable. Use **borderless or windowed mode** for HUD compatibility; the panel is a separate click-through overlay.
 
 ## 🚔 Supported Police Vehicles
 
@@ -143,7 +157,7 @@ The alternate Lowline configuration supports W Split, W Double, W Comet, FS Doub
 - **Custom emergency lighting** — aggressive pursuit strobes, slower warning sequences, Crossfire, Amber Sweep (where equipped), and DVI-inspired patterns.
 - **Enhanced environmental lighting** — adjustable intensity, range and spread on roads, buildings and surrounding objects.
 - **Pursuit mode and pattern memory** — retain normal game siren controls and session pattern preferences.
-- **Custom audio** — three selectable siren recordings, sustained airhorn, stereo reflections, independent volume settings and ST300 confirmation tone for supported pattern and mode changes.
+- **Custom audio** — four selectable siren recordings, responsive sustained police airhorn, stereo reflections, independent volume settings and ST300 confirmation tone for supported pattern and mode changes.
 - **Parked vehicle lighting and optional AI illumination** — supplemental AI lighting is off by default to prioritize FPS.
 - **VISE integration** — VISE is required from v0.14.1 onward; v0.13.7 remains available as a standalone option for factory patterns.
 
@@ -156,7 +170,7 @@ Native DVI fade illumination uses an optional estimated synchronization setting,
 >
 > If the siren controller disappears and `plugins/VIbrant.log` stops updating after a Kerosene update, close the game, reinstall VISE through the VODKA Launcher, then relaunch. This restored VIbrant on our test setup with Kerosene still working.
 
-**Requirements:** Windows x64, supported game build 1.0.2.1, and [VISE](https://github.com/letilav0/VISE/releases) (tested SDK target v0.6.0 / host ABI 1.7).
+**Requirements:** Windows x64, supported game build 1.0.2.1, and [VISE](https://github.com/letilav0/VISE/releases) (v0.15.7 tested with VODKA and VISE 0.8.0).
 
 1. Close the game completely.
 2. Install or enable VISE through the VODKA Launcher if your launcher version offers that option. Alternatively, install VISE from its [official releases](https://github.com/letilav0/VISE/releases) following its instructions.
@@ -187,7 +201,7 @@ Edit `VIbrant.ini` with the game closed. The included release INI documents avai
 | Option | Default |
 | --- | --- |
 | Environmental intensity | 800% |
-| Player illumination radius | 38 m |
+| Player illumination radius | 38 m (30 m cap for the eight restored scripted patterns) |
 | Player emitters | 1 (combined setting) |
 | AI illumination radius | 32 m |
 | AI tracking range | 80 m |
@@ -199,7 +213,7 @@ Edit `VIbrant.ini` with the game closed. The included release INI documents avai
 | Custom sirens | Enabled |
 | Default siren | Wail |
 | Siren volume | 18% |
-| Airhorn volume | 22% |
+| Airhorn volume | 75% |
 | Reverb | 24% |
 
 HUD visibility and auto-hide can be configured in the release INI. Set `PatternSound=0` or `ModeSound=0` in `[Audio]` to disable the respective tone. Actual lighting calls and performance depend on the selected pattern, settings and game engine.
@@ -218,7 +232,9 @@ Avoid competing siren controllers or script hooks unless compatibility is confir
 
 - [ ] **Front windshield visor synchronization** — integrate visor lights into the selected custom pattern.
 - [x] **Rear deck synchronization** — introduced in v0.14.3; confirmed on Stanier.
-- [x] **Custom sirens** — Wail, Sweep, Alt Sweep and sustained airhorn introduced in v0.15.5.
+- [x] **Custom sirens** — Wail, Sweep and Alt Sweep introduced in v0.15.5; Police Warning and improved sustained police airhorn in v0.15.7.
+- [x] **Native burst playback** — enabled selectively in v0.15.7.
+- [ ] **Expanded native burst coverage** — preserve reliable flash assignments on the remaining scripted patterns.
 - [x] **Illuminated siren HUD** — expanded panel with active audio indicators.
 - [ ] **Positional siren audio** — investigate game-space attenuation and environmental acoustics.
 - [ ] **Multi-vehicle synchronization** — coordinate flash patterns across separate emergency vehicles.
@@ -228,7 +244,7 @@ Avoid competing siren controllers or script hooks unless compatibility is confir
 - [ ] **Improved DVI lighting** — refine fade transitions and environmental synchronization.
 - [ ] **Continued FPS optimization** — improve realism while minimizing performance impact.
 
-Unchecked items are planned areas of development, not features included in v0.15.6. VIbrant remains a pre-1.0 project. More bug fixes and supported vehicles are actively being worked on.
+Unchecked items are planned areas of development, not features included in v0.15.7. VIbrant remains a pre-1.0 project. More bug fixes and supported vehicles are actively being worked on.
 
 ## Feedback
 
@@ -242,7 +258,7 @@ If you enjoy VIbrant, consider giving the repository a ⭐.
 
 Thanks to [keiranross (Lightbar)](https://github.com/keiranross/lightbar), VISE contributors and [paulohenriquekavasouza (ViceNativeELS)](https://github.com/paulohenriquekavasouza/vicenativeels) for upstream research and code.
 
-**Custom siren and airhorn credits:** original recordings are credited to their respective recordists and pack creators: Whelen Cencom Sapphire 2.0 (Wail and Sweep), Raw Tones (Alt Sweep) and FS SSP OLT AIRHORN (sustained edit). See `AUDIO-CREDITS.txt` included in the release for provenance.
+**Custom siren and airhorn credits:** original recordings are credited to their respective recordists and pack creators: Whelen Cencom Sapphire 2.0 (Wail and Sweep), Raw Tones (Alt Sweep), Whelen 295 Siren 3.0 (Police Warning), and the maintainer-supplied police airhorn recording (original recorder unknown, phase-matched sustained edit). Earlier releases used FS SSP OLT AIRHORN. See `AUDIO-CREDITS.txt` included in the release for provenance.
 
 **Confirmation audio credit:** Original ST300 confirmation tone from [Luxart Vehicle Control](https://github.com/TrevorBarns/luxart-vehicle-control). Upstream credits: Lt. Caine, TrevorBarns and Faction. See the [audio notice](source/AUDIO-NOTICE.txt) for provenance and additional attribution.
 
