@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/VIbrant-logo.png" alt="VIbrant emergency lighting" width="900">
+  <img src="assets/VIbrant-banner-proper.png" alt="VIbrant by Proper — Emergency Lighting Enhancement" width="900">
 </p>
 <h1 align="center">VIbrant</h1>
 <p align="center"><strong>Emergency Lighting Enhancement by Proper</strong></p>
