@@ -16,6 +16,13 @@
   <a href="https://github.com/properrrr/VIbrant/issues">Report an issue</a>
 </p>
 
+> [!WARNING]
+> **Ray Reconstruction can cause emergency light ghosting**
+>
+> Until we find a fix, we recommend turning off **Ray Reconstruction** in **VODKA → Settings → Graphics**. You can leave DLSS upscaling and Frame Generation enabled.
+>
+> With Ray Reconstruction on, flashes may smear together or appear slower when the camera is still and faster when it moves. We've also seen this with factory emergency lights while VIbrant is disabled.
+
 VIbrant brings emergency scenes to life with customizable emergency flash patterns, synchronized red and blue environmental lighting, authentic audible feedback and a police-inspired siren controller. Designed for immersive patrol gameplay. New builds use VISE for reliable game updates and native calls.
 
 **Inspired by real-world emergency lighting. Built for Vice City. Controlled by you.**
