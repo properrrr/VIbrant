@@ -24,7 +24,7 @@
 > With Ray Reconstruction on, flashes may smear together or appear slower when the camera is still and faster when it moves. We've also seen this with factory emergency lights while VIbrant is disabled.
 
 > [!IMPORTANT]
-> **Remove the standalone Make Way script before installing VIbrant v0.15.8.**
+> **Remove the standalone Make Way script before installing VIbrant.**
 >
 > VIbrant now includes [Make Way](https://github.com/nilszh/make-way) by nilszh. Running both versions can give traffic conflicting instructions. Traffic yields in **Pursuit** mode with lights and siren active. **Lights Only** leaves traffic alone.
 
@@ -41,15 +41,22 @@ VIbrant brings emergency scenes to life with customizable emergency flash patter
 
 | Version | VISE required? | Best for |
 | --- | --- | --- |
-| **[v0.15.8 — Spatial Audio & Traffic Update](https://github.com/properrrr/VIbrant/releases)** | Yes | Vehicle-centered sirens, pursuit traffic yielding, custom flash patterns and synchronized lighting |
+| **[v0.15.9 — Private Lightbars & Montagne Support](https://github.com/properrrr/VIbrant/releases)** | Yes | Private lightbars, Montagne support, positional sirens and pursuit traffic |
 | **[v0.13.7 — Standalone](https://github.com/properrrr/VIbrant/releases/tag/v0.13.7)** | **No** | Easy drag-and-drop installation, original in-game flash patterns, enhanced environmental lighting and siren controller |
 
 > [!TIP]
 > **Prefer the original in-game patterns? No VISE needed!** [Download VIbrant v0.13.7](https://github.com/properrrr/VIbrant/releases/tag/v0.13.7) and simply extract `VIbrant.dll` and `VIbrant.ini` into your game's `mods` folder. This standalone edition keeps the factory flash patterns while providing VIbrant's lighting enhancements and siren controller. Use the installable release ZIP, not the source-code archive. This is an older release and does not include the new custom patterns or subsequent fixes.
 
-## 🚨 v0.15.8 — Spatial Audio & Traffic Update
+## 🚨 v0.15.9 — Private Lightbars & Montagne Support
 
-Download **VIbrant-v0.15.8.zip** from [GitHub Releases](https://github.com/properrrr/VIbrant/releases). The player ZIP includes all five recordings and requires no installer or changes to `audio.rpf`.
+- **Private lightbars** let supported cruisers keep their custom patterns near AI police. VIbrant leaves factory playback in place when it can’t safely separate the lights.
+- **Police Montagne** now supports custom roof flashes, including on compatible AI cruisers you take over. On the verified 47-row setup, the push bar and rear deck follow the pattern while the visor keeps its DVI timing.
+- **Preset compatibility** improves on the Stanier and Sheriff Bison 1800 preset 2. The Lowline can now use private lighting on both primary and alternate layouts.
+- **Performance** improvements reduce repeated memory checks during lightbar selection, nearby vehicle scans and Make Way traffic checks. Flash timing and controls are unchanged.
+
+Choose **VIbrant-v0.15.9.zip** on [GitHub Releases](https://github.com/properrrr/VIbrant/releases) when available. The separate source ZIP is for developers.
+
+## 🚨 v0.15.8 — Spatial Audio & Traffic Update
 
 - **360° siren audio** — Custom tones and the airhorn come from the center of your vehicle. Rotate the camera to hear the stereo position change. Move farther away and the volume fades.
 - **Clearer tones** — All four sirens have been balanced. Alt Sweep and Police Warning have brighter highs while keeping their original loop timing.
@@ -152,7 +159,7 @@ Controller shortcuts read inputs without replacing the game's bindings; overlapp
 ## Siren Controller Preview
 
 <p align="center">
-  <img src="assets/vibrant-siren-controller.webp" alt="VIbrant in-game siren controller in lights-only mode, pattern 1" width="318">
+  <img src="assets/vibrant-controller-v0159.webp" alt="VIbrant by Proper controller with Lights mode active and W Double selected" width="400">
 </p>
 <p align="center"><em>Actual in-game HUD — lights-only mode with Pattern 1 selected (earlier version preview).</em></p>
 
@@ -164,7 +171,8 @@ The equipment-inspired HUD introduced in v0.15.5 is larger (400×174). The v0.15
 | --- | --- |
 | Bravado Buffalo Police | 15 patterns |
 | Invetero Coquette Police | 14 patterns (no Amber Sweep) |
-| Vapid Stanier Police | 15 patterns |
+| Vapid Stanier Police | 15 patterns, including support for preset 2 |
+| Police Montagne | Custom roof flashes on verified equipment, including compatible AI takeovers |
 | Vapid Lowline Police | 15 on mapped primary configurations; 6 experimental on alternate 47-row configuration |
 | Sheriff Bravado Bison 1800 (Sheriff Department preset 2) | Mapped red/blue flash patterns with synchronized front/rear center lights (v0.15.6) |
 
@@ -270,7 +278,7 @@ Avoid competing siren controllers or script hooks unless compatibility is confir
 - [ ] **Improved DVI lighting** — refine fade transitions and environmental synchronization.
 - [ ] **Continued FPS optimization** — improve realism while minimizing performance impact.
 
-Unchecked items are planned areas of development, not features included in v0.15.8. VIbrant remains a pre-1.0 project. More bug fixes and supported vehicles are actively being worked on.
+Unchecked items are planned areas of development, not features included in v0.15.9. VIbrant remains a pre-1.0 project. More bug fixes and supported vehicles are actively being worked on.
 
 ## Feedback
 
