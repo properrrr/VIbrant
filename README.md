@@ -41,15 +41,21 @@ VIbrant brings emergency scenes to life with customizable emergency flash patter
 
 | Version | VISE required? | Best for |
 | --- | --- | --- |
-| **[v0.15.9 — Private Lightbars & Montagne Support](https://github.com/properrrr/VIbrant/releases)** | Yes | Private lightbars, Montagne support, positional sirens and pursuit traffic |
+| **[v0.15.10 — Native Renderer Compatibility](https://github.com/properrrr/VIbrant/releases)** | Yes | VODKA Continued native and legacy rendering, private lightbars, spatial sirens and pursuit traffic |
 | **[v0.13.7 — Standalone](https://github.com/properrrr/VIbrant/releases/tag/v0.13.7)** | **No** | Easy drag-and-drop installation, original in-game flash patterns, enhanced environmental lighting and siren controller |
 
 > [!TIP]
 > **Prefer the original in-game patterns? No VISE needed!** [Download VIbrant v0.13.7](https://github.com/properrrr/VIbrant/releases/tag/v0.13.7) and simply extract `VIbrant.dll` and `VIbrant.ini` into your game's `mods` folder. This standalone edition keeps the factory flash patterns while providing VIbrant's lighting enhancements and siren controller. Use the installable release ZIP, not the source-code archive. This is an older release and does not include the new custom patterns or subsequent fixes.
 
-## 🚨 v0.15.9 — Private Lightbars & Montagne Support
+## 🚨 v0.15.10 — Native Renderer Compatibility
 
-[Download VIbrant-v0.15.9.zip from GitHub Releases](https://github.com/properrrr/VIbrant/releases). The source ZIP is for developers.
+[Download VIbrant-v0.15.10.zip from GitHub Releases](https://github.com/properrrr/VIbrant/releases). The source ZIP is for developers.
+
+- Fixed a startup check that could leave VIbrant inactive with VODKA Continued’s native renderer, even when VISE loaded the plugin. Legacy rendering remains supported.
+- Improved startup diagnostics in `VIbrant.log`. Flash patterns, sirens, HUD and controls are unchanged.
+- **Upgrading from v0.15.9?** Close the game and replace only `plugins/VIbrant.asi`. Keep your INI and siren files.
+
+## 🚨 v0.15.9 — Private Lightbars & Montagne Support
 
 - Supported cruisers keep custom patterns near AI police when VIbrant can safely separate their lightbars.
 - Police Montagne support includes compatible AI cruisers you take over. On supported setups, the push bar and rear deck follow the pattern while the visor keeps its DVI timing.
@@ -59,11 +65,6 @@ VIbrant brings emergency scenes to life with customizable emergency flash patter
 
 - Custom sirens and the airhorn follow the vehicle’s position and fade with distance. Alt Sweep and Police Warning sound clearer.
 - Built-in Make Way helps traffic yield during pursuits with lights and siren active.
-
-## 🚨 v0.15.7 — Native Bursts & Performance
-
-- Added native bursts to W Split, Crossfire, W Comet and W Action. Fixed missing flashes across eight other patterns and slowed the DVI Ultra patterns.
-- Reduced repeated game queries and limited supplemental lighting to 30 m on the eight corrected patterns.
 
 [View older patch notes on GitHub Releases](https://github.com/properrrr/VIbrant/releases)
 
@@ -133,7 +134,7 @@ Requires Windows x64, game build 1.0.2.1 and [VISE](https://github.com/letilav0/
 1. Close the game completely.
 2. Install or enable VISE through the VODKA Launcher if your launcher version offers that option. Alternatively, install VISE from its [official releases](https://github.com/letilav0/VISE/releases) following its instructions.
 3. Back up your settings. Remove the standalone Make Way script if installed. If upgrading from standalone VIbrant, remove the old `VIbrant.dll` and its INI from `mods`.
-4. Download the latest installable VIbrant ZIP from [GitHub Releases](https://github.com/properrrr/VIbrant/releases). Extract it into your VODKA root so the ASI, INI and `VIbrant-Sirens` audio folder land in `plugins`. Alternatively, copy the contents of the ZIP's `plugins` folder directly into your existing plugins folder.
+4. **From v0.15.9**, replace only `plugins/VIbrant.asi` and keep your settings and audio files. **For a fresh install**, download the player ZIP from [GitHub Releases](https://github.com/properrrr/VIbrant/releases) and merge its `plugins` folder into your VODKA installation.
 5. Launch the game normally, enter a supported cruiser and activate the emergency lights. Restart the game completely when updating; do not hot-reload VIbrant.
 
 ```text
@@ -183,7 +184,7 @@ HUD visibility and auto-hide can be configured in the release INI. Set `PatternS
 ## Compatibility
 
 - Windows x64, supported game image **1.0.2.1**.
-- The VISE integration was tested on two separate **VODKA** installations. RP75 adds Lowline group selection and livery recovery across the mapped configurations; live regression testing continues.
+- VODKA Continued native rendering was tested in-game with VISE 1.2.1 on the RP164 test build. The v0.15.10 release build passed all 80 offline tests.
 - VISE is required for new VISE-based releases. LarpCity / CNF and other runners are not yet verified with this integration.
 - Xbox controller and keyboard.
 - Borderless or windowed mode for the HUD.
@@ -207,7 +208,7 @@ Avoid competing siren controllers or script hooks unless compatibility is confir
 - [ ] **Improved DVI lighting** — refine fade transitions and environmental synchronization.
 - [ ] **Continued FPS optimization** — improve realism while minimizing performance impact.
 
-Unchecked items are planned areas of development, not features included in v0.15.9. VIbrant remains a pre-1.0 project. More bug fixes and supported vehicles are actively being worked on.
+Unchecked items are planned areas of development, not features included in v0.15.10. VIbrant remains a pre-1.0 project. More bug fixes and supported vehicles are actively being worked on.
 
 ## Feedback
 
