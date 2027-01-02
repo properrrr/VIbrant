@@ -28,7 +28,9 @@
 >
 > VIbrant now includes [Make Way](https://github.com/nilszh/make-way) by nilszh. Running both versions can give traffic conflicting instructions. Traffic yields in **Pursuit** mode with lights and siren active. **Lights Only** leaves traffic alone.
 
-VIbrant brings emergency scenes to life with customizable emergency flash patterns, synchronized red and blue environmental lighting, authentic audible feedback and a police-inspired siren controller. Designed for immersive patrol gameplay. New builds use VISE for reliable game updates and native calls.
+VIbrant gives you control over emergency lighting and sirens in Vice City. Choose a flash pattern, run alternating headlights with the lightbar and toggle the spotlight independently. The controller shows your active lights, pattern and siren tone.
+
+**[Get VIbrant v0.15.11 — Spotlight & Wig-Wags](https://github.com/properrrr/VIbrant/releases/tag/v0.15.11)** · Choose `VIbrant-v0.15.11.zip` under **Assets**.
 
 **Inspired by real-world emergency lighting. Built for Vice City. Controlled by you.**
 
@@ -41,19 +43,25 @@ VIbrant brings emergency scenes to life with customizable emergency flash patter
 
 | Version | VISE required? | Best for |
 | --- | --- | --- |
-| **[v0.15.10 — Native Renderer Compatibility](https://github.com/properrrr/VIbrant/releases)** | Yes | VODKA Continued native and legacy rendering, private lightbars, spatial sirens and pursuit traffic |
+| **[v0.15.11 — Spotlight & Wig-Wags](https://github.com/properrrr/VIbrant/releases/tag/v0.15.11)** | Yes | Spotlights, automatic wig-wags, private lightbars, spatial sirens and pursuit traffic on native and legacy renderers |
 | **[v0.13.7 — Standalone](https://github.com/properrrr/VIbrant/releases/tag/v0.13.7)** | **No** | Easy drag-and-drop installation, original in-game flash patterns, enhanced environmental lighting and siren controller |
 
 > [!TIP]
 > **Prefer the original in-game patterns? No VISE needed!** [Download VIbrant v0.13.7](https://github.com/properrrr/VIbrant/releases/tag/v0.13.7) and simply extract `VIbrant.dll` and `VIbrant.ini` into your game's `mods` folder. This standalone edition keeps the factory flash patterns while providing VIbrant's lighting enhancements and siren controller. Use the installable release ZIP, not the source-code archive. This is an older release and does not include the new custom patterns or subsequent fixes.
 
-## 🚨 v0.15.10 — Native Renderer Compatibility
+## 🚨 v0.15.11 — Spotlight & Wig-Wags
 
-[Download VIbrant-v0.15.10.zip from GitHub Releases](https://github.com/properrrr/VIbrant/releases). The source ZIP is for developers.
+- Toggle the spotlight independently on equipped Buffalo, Stanier, Lowline, Bison 1800 and Montagne presets.
+- Headlights flash automatically with the lightbar and keep flashing when you switch between Lights Only and Pursuit. Choose single, double or rapid wig-wags, or flash both high beams together.
+- Compatible vehicles temporarily switch off the low beams during wig-wags and restore them afterward.
+- The controller now shows **SPOTLIGHT** and **FLASH** without hiding the pattern name.
+
+**[Upgrading from v0.15.10?](https://github.com/properrrr/VIbrant/releases/tag/v0.15.11)** Close the game and replace only `plugins/VIbrant.asi`. Keep your INI and siren files.
+
+## 🚨 v0.15.10 — Native Renderer Compatibility
 
 - Fixed a startup check that could leave VIbrant inactive with VODKA Continued’s native renderer, even when VISE loaded the plugin. Legacy rendering remains supported.
 - Improved startup diagnostics in `VIbrant.log`. Flash patterns, sirens, HUD and controls are unchanged.
-- **Upgrading from v0.15.9?** Close the game and replace only `plugins/VIbrant.asi`. Keep your INI and siren files.
 
 ## 🚨 v0.15.9 — Private Lightbars & Montagne Support
 
@@ -61,14 +69,22 @@ VIbrant brings emergency scenes to life with customizable emergency flash patter
 - Police Montagne support includes compatible AI cruisers you take over. On supported setups, the push bar and rear deck follow the pattern while the visor keeps its DVI timing.
 - Improved preset 2 detection for the Stanier and Sheriff Bison 1800, expanded Lowline support and reduced repeated lighting and traffic checks.
 
-## 🚨 v0.15.8 — Spatial Audio & Traffic
-
-- Custom sirens and the airhorn follow the vehicle’s position and fade with distance. Alt Sweep and Police Warning sound clearer.
-- Built-in Make Way helps traffic yield during pursuits with lights and siren active.
-
 [View older patch notes on GitHub Releases](https://github.com/properrrr/VIbrant/releases)
 
 ## 🎮 Controls
+
+### Spotlight and headlight flash
+
+| Input | Action |
+| --- | --- |
+| **Ctrl + Shift + 4** | Toggle the spotlight independently of the lightbar |
+| **Ctrl + Shift + 5** | Toggle headlight flashing. If you switch it off, it stays off until you turn it back on or cycle the lightbar |
+| **Ctrl + Shift + B** | Cycle through single, double, rapid and paired styles while FLASH is off |
+| **Ctrl + Shift + 0** | Turn off the spotlight and FLASH while leaving the lightbar alone |
+
+**NOT FITTED** means the preset does not report the required spotlight equipment. If you see **TEST FIRST**, park with emergency lights off. Hold **Ctrl + Shift** for each shortcut. Press **T**, then **4**. After **OFF VERIFIED**, press **Y** if the spotlight lit up or **N** if it stayed dark. VIbrant saves the result for that model.
+
+### Lightbar and siren
 
 With custom emergency lighting active, hold RB for approximately 350 ms, then press the corresponding D-pad direction.
 
@@ -91,9 +107,9 @@ Controller shortcuts read inputs without replacing the game's bindings; overlapp
 <p align="center">
   <img src="assets/vibrant-controller-v0159.webp" alt="VIbrant by Proper controller with Lights mode active and W Double selected" width="400">
 </p>
-<p align="center"><em>Actual in-game HUD — lights-only mode with Pattern 1 selected (earlier version preview).</em></p>
+<p align="center"><em>Earlier controller preview with Lights Only and W Double selected.</em></p>
 
-The equipment-inspired HUD introduced in v0.15.5 is larger (400×174). The v0.15.7 controller adds VIbrant by Proper branding and indicates the active siren tone or airhorn above the three-position slider. It retains the illuminated OFF / LIGHTS / PURSUIT indicators, live pattern display and audible pattern confirmation. Visibility and auto-hide are configurable. Use **borderless or windowed mode** for HUD compatibility; the panel is a separate click-through overlay.
+The controller shows the active siren tone or airhorn, the three lightbar stages and your selected pattern. The current version also indicates **SPOTLIGHT** and **FLASH**. Use **borderless or windowed mode** for the HUD. You can adjust visibility and auto-hide in `VIbrant.ini`.
 
 ## 🚔 Supported Police Vehicles
 
@@ -113,6 +129,7 @@ The alternate Lowline configuration supports W Split, W Double, W Comet, FS Doub
 
 ## Features
 
+- **Spotlight and wig-wags** — control the spotlight manually and set headlight flashing to follow the lightbar, run only in Pursuit or start manually.
 - **Custom emergency lighting** — aggressive pursuit strobes, slower warning sequences, Crossfire, Amber Sweep (where equipped), and DVI-inspired patterns.
 - **Enhanced environmental lighting** — adjustable intensity, range and spread on roads, buildings and surrounding objects.
 - **Pursuit mode and pattern memory** — retain normal game siren controls and session pattern preferences.
@@ -134,7 +151,7 @@ Requires Windows x64, game build 1.0.2.1 and [VISE](https://github.com/letilav0/
 1. Close the game completely.
 2. Install or enable VISE through the VODKA Launcher if your launcher version offers that option. Alternatively, install VISE from its [official releases](https://github.com/letilav0/VISE/releases) following its instructions.
 3. Back up your settings. Remove the standalone Make Way script if installed. If upgrading from standalone VIbrant, remove the old `VIbrant.dll` and its INI from `mods`.
-4. **From v0.15.9**, replace only `plugins/VIbrant.asi` and keep your settings and audio files. **For a fresh install**, download the player ZIP from [GitHub Releases](https://github.com/properrrr/VIbrant/releases) and merge its `plugins` folder into your VODKA installation.
+4. **From v0.15.10**, replace only `plugins/VIbrant.asi` and keep your settings and audio files. **For a fresh install**, download `VIbrant-v0.15.11.zip` from [GitHub Releases](https://github.com/properrrr/VIbrant/releases/tag/v0.15.11) and merge its `plugins` folder into your VODKA installation.
 5. Launch the game normally, enter a supported cruiser and activate the emergency lights. Restart the game completely when updating; do not hot-reload VIbrant.
 
 ```text
@@ -147,7 +164,7 @@ VODKA/
 ```
 
 > [!NOTE]
-> Use the INI included with the new build. The GitHub-generated source-code ZIP is not the installable mod. If the plugin does not initialize, check the VISE log and `plugins/VIbrant.log` (or Windows Temp if the plugin folder is not writable).
+> For a fresh install, use the included INI. The GitHub-generated source-code ZIP is not the installable mod. If the plugin does not initialize, check the VISE log and `plugins/VIbrant.log` (or Windows Temp if the plugin folder is not writable).
 
 Players need only the ASI, INI and audio folder in the plugins folder after VISE is installed. Starting with v0.15.6, the installable ZIP contains the essential runtime files, instructions, credits and licenses; the corresponding source archive is provided separately for developers. Older releases bundle source in `Extras`. No compilation is needed for installation.
 
@@ -177,6 +194,19 @@ Edit `VIbrant.ini` with the game closed. The included release INI documents avai
 | Spatial audio | Enabled |
 | Make Way | Enabled in pursuit |
 
+### Headlight flash settings
+
+If you're keeping an older INI, the defaults work without edits. To customize headlight flashing, add or update these entries under `[Auxiliary]`.
+
+| Setting | Default | Effect |
+| --- | --- | --- |
+| `LightbarFlash` | `1` | Start FLASH with the lightbar. Set to `0` for pursuit-only or manual operation. |
+| `PursuitFlash` | `0` | With `LightbarFlash=0`, use `1` for pursuit only or `0` for manual control. |
+| `FlashStyle` | `0` | `0` single, `1` double, `2` rapid, `3` paired high beams |
+| `AutoLowBeam` | `1` | Temporarily switch off compatible low beams during wig-wags. Use `0` to leave them on. |
+
+### Audio, traffic and HUD
+
 Set `SpatialAudio=0` under `[CustomSirens]` to disable positional audio. To disable traffic yielding, set `Enabled=0` under `[MakeWay]`. Restart the game after changes.
 
 HUD visibility and auto-hide can be configured in the release INI. Set `PatternSound=0` or `ModeSound=0` in `[Audio]` to disable the respective tone. Actual lighting calls and performance depend on the selected pattern, settings and game engine.
@@ -184,7 +214,7 @@ HUD visibility and auto-hide can be configured in the release INI. Set `PatternS
 ## Compatibility
 
 - Windows x64, supported game image **1.0.2.1**.
-- VODKA Continued native rendering was tested in-game with VISE 1.2.1 on the RP164 test build. The v0.15.10 release build passed all 80 offline tests.
+- VIbrant supports native and legacy rendering in VODKA Continued. The v0.15.11 release build passed 92 offline tests.
 - VISE is required for new VISE-based releases. LarpCity / CNF and other runners are not yet verified with this integration.
 - Xbox controller and keyboard.
 - Borderless or windowed mode for the HUD.
@@ -193,22 +223,10 @@ Avoid competing siren controllers or script hooks unless compatibility is confir
 
 ## 🚧 What's Next?
 
-- [ ] **Front windshield visor synchronization** — integrate visor lights into the selected custom pattern.
-- [x] **Rear deck synchronization** — introduced in v0.14.3; confirmed on Stanier.
-- [x] **Custom sirens** — Wail, Sweep and Alt Sweep introduced in v0.15.5; Police Warning and improved sustained police airhorn in v0.15.7.
-- [x] **Native burst playback** — enabled selectively in v0.15.7.
-- [ ] **Expanded native burst coverage** — preserve reliable flash assignments on the remaining scripted patterns.
-- [x] **Illuminated siren HUD** — expanded panel with active audio indicators.
-- [x] **Positional siren audio** — vehicle-centered stereo positioning and distance fade in v0.15.8.
-- [x] **Make Way integration** — traffic yields during pursuit.
-- [ ] **Multi-vehicle synchronization** — coordinate flash patterns across separate emergency vehicles.
-- [x] **Sheriff Bison preset 2 support** — front and rear center synchronization verified in v0.15.6.
-- [ ] **Expanded vehicle support** — bring custom patterns to additional emergency vehicles.
-- [ ] **Additional flash patterns** — expand Whelen and Federal Signal-inspired sequences.
-- [ ] **Improved DVI lighting** — refine fade transitions and environmental synchronization.
-- [ ] **Continued FPS optimization** — improve realism while minimizing performance impact.
-
-Unchecked items are planned areas of development, not features included in v0.15.10. VIbrant remains a pre-1.0 project. More bug fixes and supported vehicles are actively being worked on.
+- Expand custom patterns to more police vehicles and lighting layouts.
+- Improve front visor synchronization, DVI fades and native burst coverage.
+- Explore synchronized patterns across multiple emergency vehicles.
+- Continue optimizing frame rates during busy scenes.
 
 ## Feedback
 
@@ -217,6 +235,8 @@ Share your clips, favorite patterns and feature requests! Report bugs and sugges
 If you enjoy VIbrant, consider giving the repository a ⭐.
 
 ## Credits & license
+
+Thanks to **aguila130** for the ELS VI lighting research that inspired the spotlight and wig-wag tests.
 
 Traffic behavior adapted from [Make Way](https://github.com/nilszh/make-way) by nilszh. The MIT license is included in both release archives.
 
